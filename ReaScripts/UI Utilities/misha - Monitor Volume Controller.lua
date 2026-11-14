@@ -1,19 +1,34 @@
 -- @description Monitor Volume Controller
 -- @author Misha Oshkanov
--- @version 5.3.1
+-- @version 5.4
 -- @about
 --  UI panel to quicly change level of your monitoring. It's a stepped contoller with defined levels.
 --  If you need more levels or change db values you can edit buttons table.
 --  Use right click to change modes between volume control and listen filters
 -- @changelog
---  # mousewheel can toggle listen modes and change it
---
+--  Channel Listen: mousewheel now wraps around between first and last mode
+--  Channel Listen: clicking the active mode again resets it to Stereo
+--  Added "Reverse mousewheel" setting that inverts every wheel interaction (saved to extstate)
+--  MetricAB is looked up on the master track first, then in Monitoring FX (location setting removed)
+--  Added "Use custom name for MetricAB" option: off uses "ADPTR MetricAB", on uses the custom name
+--  MetricAB plugin name is saved to extstate
+--  fixed Use Metric AB instead of JS setting save
+
 -----------------------------------------------------------------------------
 
 REF_FOLDER_NAME = 'Refs'
 REF_BUTTON_COLOR_U32 = 0x70E596FF -- default REF button color (green, like solo state)
-USE_METRIC_IN_MONITORINGFX = true
-METRIC_AB = 'ADPTR MetricAB'
+-- Default MetricAB plugin name (ADPTR Metric AB).
+METRIC_AB_DEFAULT = 'ADPTR MetricAB'
+-- When false the script always looks for METRIC_AB_DEFAULT. When true it uses
+-- the custom name stored in METRIC_AB (editable in Settings).
+USE_CUSTOM_METRIC_AB = false
+-- Custom MetricAB plugin name (saved to extstate as METRIC_AB). The script
+-- searches the master track FX chain first, then falls back to Monitoring FX.
+METRIC_AB = METRIC_AB_DEFAULT
+-- When true, every mouse-wheel interaction in the script is inverted
+-- (Settings -> Advanced -> "Reverse mousewheel", saved to extstate).
+REVERSE_MOUSEWHEEL = false
 CORRECTION_CONTAINER_NAME = "Corrections"
 ROW_TAIL_GAP = 1
 
@@ -108,6 +123,10 @@ function StringToButtons(str)
     return tbl
 end
 
+function TrimString(s)
+    return (tostring(s or ''):match("^%s*(.-)%s*$"))
+end
+
 local os                 = reaper.GetOS()
 local is_windows         = os:match('Win')
 local is_macos           = os:match('OSX') or os:match('macOS')
@@ -115,6 +134,15 @@ local is_linux           = os:match('Other')
 
 local font_size1         = 14
 local font_size2         = 14
+-- Volume-button label scaling (see draw_volume_buttons):
+--   VOL_BTN_MIN_FONT      smallest size the row's labels shrink to.
+--   VOL_BTN_FIT_STRENGTH  0..1 how hard to shrink for a narrow button:
+--                         1 = always fully fit, 0.5 = fix half the overflow,
+--                         0 = never scale (old behaviour).
+local VOL_BTN_MIN_FONT      = 8
+local VOL_BTN_FIT_STRENGTH  = 0.7
+-- Below this drawn size the dB value is also shown as a tooltip on hover.
+local VOL_BTN_TOOLTIP_BELOW = 12
 local unit_w             = 45 -- начальное значение по умолчанию
 -- Shared button-unit width (total = fixed + units * unit). Declared early so
 -- SaveSettings/DrawSettingsWindow/loop all see the same local.
@@ -123,6 +151,18 @@ local buttons_text       = ButtonsToString(buttons)
 
 local ctx                = reaper.ImGui_CreateContext('Monitor Controller')
 font                     = reaper.ImGui_CreateFont('arial', 0)
+
+-- Single entry point for all mouse-wheel input in the script. Returns vertical
+-- and horizontal wheel deltas, inverted when "Reverse mousewheel" is enabled,
+-- so every module (grid, AB, listen bands, refs, channel listen, free slider)
+-- follows the same direction setting.
+function GetScriptMouseWheel()
+    local vertical, horizontal = reaper.ImGui_GetMouseWheel(ctx)
+    if REVERSE_MOUSEWHEEL then
+        return -vertical, -horizontal
+    end
+    return vertical, horizontal
+end
 
 free_l                   = 0
 free_h                   = 22000
@@ -203,14 +243,28 @@ mon = (0x1000000)
 --     end
 -- end
 
+-- Persists one button-unit value per layer, comma separated and in fixed
+-- positional order so LoadSettings can map them back by index. Used by
+-- SaveSettings and by the atexit handler, so a width the user stretched can
+-- never be lost just because the script was closed without an extra click.
+function SaveLayerUnits()
+    local lu_parts = {}
+    for i = 1, #layers do
+        lu_parts[#lu_parts + 1] = string.format('%.3f', tonumber(layer_units[i] or ui_unit or unit_w) or 45)
+    end
+    reaper.SetExtState(SECTION, 'LAYER_UNITS', table.concat(lu_parts, ','), true)
+end
+
 function SaveSettings()
+    local metric_name = TrimString(METRIC_AB)
     local settings = {
         USE_VOLUME_BUTTONS         = USE_VOLUME_BUTTONS and '1' or '0',
         USE_LISTEN_BANDS           = USE_LISTEN_BANDS and '1' or '0',
         USE_REFS_SWITCH            = USE_REFS_SWITCH and '1' or '0',
         USE_METRICAB_SWITCH        = USE_METRICAB_SWITCH and '1' or '0',
         USE_METRICAB               = USE_METRICAB and '1' or '0',
-        USE_METRIC_IN_MONITORINGFX = USE_METRIC_IN_MONITORINGFX and '1' or '0',
+        USE_CUSTOM_METRIC_AB       = USE_CUSTOM_METRIC_AB and '1' or '0',
+        REVERSE_MOUSEWHEEL         = REVERSE_MOUSEWHEEL and '1' or '0',
         SHOW_CORRECTION_BTN        = SHOW_CORRECTION_BTN and '1' or '0',
         USE_ITEM_COUNT             = USE_ITEM_COUNT and '1' or '0',
         USE_MONFX                  = USE_MONFX and '1' or '0',
@@ -222,6 +276,7 @@ function SaveSettings()
 
         pw                         = tostring(math.floor(pw or 600)),
         UNIT_W                     = string.format('%.3f', tonumber(ui_unit or unit_w) or 45),
+        METRIC_AB                  = metric_name ~= '' and metric_name or METRIC_AB_DEFAULT,
     }
 
     for key, value in pairs(settings) do
@@ -234,7 +289,6 @@ function SaveSettings()
             tostring(tonumber(p.w) or 20) .. '|' .. string.format('%08x', p.col_u32 or 0x6CAEEBFF)
     end
     reaper.SetExtState(SECTION, 'MON_FX_PRESETS', table.concat(mfx_parts, ';'), true)
-    reaper.SetExtState(SECTION, 'METRIC_MON', USE_METRIC_IN_MONITORINGFX and '1' or '0', true)
     -- reaper.SetExtState(SECTION, 'USE_METRICAB', USE_METRICAB and '1' or '0', true)
     reaper.SetExtState(SECTION, 'REF_NAME', REF_FOLDER_NAME, true)
     reaper.SetExtState(SECTION, 'REF_BTN_COLOR', string.format('%08x', REF_BUTTON_COLOR_U32 or 0x70E596FF), true)
@@ -257,11 +311,7 @@ function SaveSettings()
             l.mtr and 1 or 0, l.chl and 1 or 0)
         reaper.SetExtState(SECTION, "LAYER_" .. i, str, true)
     end
-    local lu_parts = {}
-    for i = 1, #layers do
-        lu_parts[#lu_parts + 1] = string.format('%.3f', tonumber(layer_units[i] or ui_unit or unit_w) or 45)
-    end
-    reaper.SetExtState(SECTION, 'LAYER_UNITS', table.concat(lu_parts, ','), true)
+    SaveLayerUnits()
 end
 
 -- Derives the free mode flags from the slider position:
@@ -283,8 +333,9 @@ function LoadSettings()
     USE_REFS_SWITCH            = get_bool('USE_REFS_SWITCH', true)
     USE_METRICAB_SWITCH        = get_bool('USE_METRICAB_SWITCH', true)
     USE_METRICAB               = get_bool('USE_METRICAB', true)
+    USE_CUSTOM_METRIC_AB       = get_bool('USE_CUSTOM_METRIC_AB', false)
+    REVERSE_MOUSEWHEEL         = get_bool('REVERSE_WHEEL', false)
     SHOW_CORRECTION_BTN        = get_bool('SHOW_CORRECTION_BTN', true)
-    USE_METRIC_IN_MONITORINGFX = get_bool('METRIC_MON', true)
     USE_ITEM_COUNT             = get_bool('USE_ITEM_COUNT', true)
     USE_MONFX                  = get_bool('USE_MONFX', true)
     USE_GRID_BOX               = get_bool('USE_GRID_BOX', true)
@@ -293,6 +344,9 @@ function LoadSettings()
 
     REF_FOLDER_NAME            = reaper.GetExtState(SECTION, 'REF_NAME')
     if REF_FOLDER_NAME == '' then REF_FOLDER_NAME = 'Refs' end
+
+    METRIC_AB                  = TrimString(reaper.GetExtState(SECTION, 'METRIC_AB'))
+    if METRIC_AB == '' then METRIC_AB = METRIC_AB_DEFAULT end
 
     do
         local saved_ref_col = reaper.GetExtState(SECTION, 'REF_BTN_COLOR')
@@ -432,20 +486,47 @@ function get_listen_state(master)
     return enabled
 end
 
+-- Returns the plugin name actually used for lookups: the custom name when the
+-- "Use custom name for MetricAB" option is on, otherwise the built-in default.
+function get_metric_ab_name()
+    if USE_CUSTOM_METRIC_AB then
+        local custom = TrimString(METRIC_AB)
+        if custom ~= '' then return custom end
+    end
+    return METRIC_AB_DEFAULT
+end
+
+-- Looks for the MetricAB plugin: master track FX chain first, then Monitoring FX.
+-- Returns the FX index ready for TrackFX_* calls (Monitoring FX indexes already
+-- include the 0x1000000 offset), or nil when the plugin is loaded nowhere.
+function find_metric_ab(master)
+    master = master or reaper.GetMasterTrack()
+    local name = get_metric_ab_name()
+    if not master or name == '' then return nil end
+
+    -- 1) Master track FX chain (preferred)
+    local index = reaper.TrackFX_AddByName(master, name, false, 0)
+    if index and index >= 0 then return index end
+
+    -- 2) Monitoring FX fallback
+    index = reaper.TrackFX_AddByName(master, name, true, 0)
+    if index and index >= 0 then return index + (0x1000000) end
+
+    return nil
+end
+
 function get_ab_state(master)
-    local index = reaper.TrackFX_AddByName(master, METRIC_AB, USE_METRIC_IN_MONITORINGFX, 0)
+    local index = find_metric_ab(master)
     if index then
-        if not USE_METRIC_IN_MONITORINGFX then mon = 0 else mon = (0x1000000) end
-        return reaper.TrackFX_GetParam(master, index + mon, 0)
+        return reaper.TrackFX_GetParam(master, index, 0)
     end
 end
 
 function set_listen_state(master, state)
     if USE_METRICAB then
-        local index = reaper.TrackFX_AddByName(master, METRIC_AB, USE_METRIC_IN_MONITORINGFX, 0)
+        local index = find_metric_ab(master)
         if index then
-            if not USE_METRIC_IN_MONITORINGFX then mon = 0 else mon = (0x1000000) end
-            reaper.TrackFX_SetParam(master, index + mon, 16, state)
+            reaper.TrackFX_SetParam(master, index, 16, state)
         end
     else
         index = reaper.TrackFX_AddByName(master, controller_fx, true, 0)
@@ -492,10 +573,9 @@ function set_param_freq(master, param, value)
         elseif param == 3 then
             param = 20
         end
-        local index = reaper.TrackFX_AddByName(master, METRIC_AB, USE_METRIC_IN_MONITORINGFX, 0)
+        local index = find_metric_ab(master)
         if index then
-            if not USE_METRIC_IN_MONITORINGFX then mon = 0 else mon = (0x1000000) end
-            reaper.TrackFX_SetParam(master, index + mon, param, frequency_to_normalized(value))
+            reaper.TrackFX_SetParam(master, index, param, frequency_to_normalized(value))
         end
     else
         listen_index = reaper.TrackFX_AddByName(master, controller_fx, true, 100)
@@ -582,6 +662,20 @@ end
 local grid_has_adaptive = grid_adapt_script ~= nil
 grid_text = '1/4'
 grid_hovered = false
+
+-- The grid button grows when the current mode name is wider than the
+-- configured width (e.g. "Frame", "1/128T"), so the label is never clipped.
+-- Measured while drawing (with the real font) and reused by the row layout.
+local grid_text_w = 0
+local GRID_TEXT_PAD = 16
+local function get_grid_button_width()
+    return math.max(grid_width, grid_text_w + GRID_TEXT_PAD)
+end
+
+-- Double-click resets must stay applied while the second click is still held:
+-- an active slider rewrites its value from the mouse position every frame.
+local swing_reset_pending = false
+local grid_reset_pending = false
 
 local function GridGetMultiplier(is_midi)
     return tonumber(reaper.GetExtState(GRID_EXT, is_midi and 'midi_mult' or 'main_mult')) or 0
@@ -841,7 +935,7 @@ local function GridUpdateText()
     local _, d, s = reaper.GetSetProjectGrid(0, 0)
     if d ~= d then d = 1 end
     local t
-    if reaper.GetToggleCommandState(40904) == 1 then
+    if reaper.GetToggleCommandState(40904) == 1 or reaper.GetToggleCommandState(41885) == 1 then
         t = 'Frame'
     elseif s == 3 then
         t = 'Meas'
@@ -884,6 +978,53 @@ local function GridUpdateText()
     grid_text = t
 end
 
+-- Values offered by the fixed-grid / adaptive sliders in the grid popup.
+local GRID_STEPS = {
+    { 1 / 128, '1/128' }, { 1 / 64, '1/64' }, { 1 / 32, '1/32' },
+    { 1 / 16,  '1/16' },  { 1 / 8,  '1/8' },  { 1 / 4,  '1/4' },
+    { 1 / 2,   '1/2' },   { 1,      '1' },    { 2,      '2' },
+    { 4,       '4' },
+}
+
+local ADAPT_STEPS = {
+    { 0,  'Fixed' }, { 1, 'Narrowest' }, { 2, 'Narrow' }, { 3, 'Medium' },
+    { 4,  'Wide' },  { 5, 'Wider' },     { 6, 'Widest' }, { -1, 'Custom...' },
+}
+
+-- Closest slider step for a grid division. Triplets/dotted/etc. are folded to
+-- their straight equivalent so the slider stays on the base division.
+local function GridStepIndex(d)
+    local sd = StraightenDiv(d)
+    if not sd or sd ~= sd or sd <= 0 then return 6 end
+    local best, best_err = 6, math.huge
+    for i, v in ipairs(GRID_STEPS) do
+        local err = math.abs(math.log(v[1]) - math.log(sd))
+        if err < best_err then best, best_err = i, err end
+    end
+    return best
+end
+
+local function AdaptiveStepIndex(mult)
+    for i, v in ipairs(ADAPT_STEPS) do
+        if v[1] == mult then return i end
+    end
+    return 1
+end
+
+-- One slider for all adaptive levels (Fixed ... Widest, plus Custom spacing).
+local function DrawAdaptiveSlider(label, is_midi)
+    local mult = GridGetMultiplier(is_midi)
+    local idx = AdaptiveStepIndex(mult)
+    local txt = (mult == -1) and 'Custom' or ADAPT_STEPS[idx][2]
+    local changed, new_idx = ImGui.SliderInt(ctx, label, idx, 1, #ADAPT_STEPS, txt)
+    if ADAPT_STEPS[new_idx][1] == -1 then
+        -- "Custom..." opens an input box, so only ask once the slider is released.
+        if ImGui.IsItemDeactivatedAfterEdit(ctx) then GridSetAdaptive(-1, is_midi) end
+    elseif changed then
+        GridSetAdaptive(ADAPT_STEPS[new_idx][1], is_midi)
+    end
+end
+
 local b_col  = rgba(82, 81, 77, 0.7)
 local bh_col = rgba(88, 73, 55, 0.9)
 local ba_col = rgba(192, 157, 13, 0.4)
@@ -893,8 +1034,13 @@ function draw_grid_button()
     GridUpdateText()
     local snap = reaper.GetToggleCommandState(1157) == 1
 
-    local label = grid_text
-    if GridGetMultiplier(false) ~= 0 then label = 'A ' .. label end
+    local base_label = grid_text
+    if GridGetMultiplier(false) ~= 0 then base_label = 'A ' .. base_label end
+    -- Measure the persistent mode text (not the temporary swing readout) so the
+    -- width stays stable on hover but always fits the mode name.
+    grid_text_w = select(1, reaper.ImGui_CalcTextSize(ctx, base_label)) or grid_text_w
+
+    local label = base_label
     if grid_hovered then
         local _, _, s, a = reaper.GetSetProjectGrid(0, 0)
         if s == 1 and (a or 0) ~= 0 then
@@ -924,7 +1070,7 @@ function draw_grid_button()
     -- reaper.ImGui_PushStyleVar( ctx, reaper.ImGui_StyleVar_FramePadding(), 0, 5)
     -- reaper.ImGui_AlignTextToFramePadding( ctx )
 
-    ImGui.Button(ctx, label .. '##grid', grid_width, button_h)
+    ImGui.Button(ctx, label .. '##grid', get_grid_button_width(), button_h)
     -- reaper.ImGui_PopFont( ctx )
     -- reaper.ImGui_PopStyleVar( ctx )
 
@@ -947,7 +1093,7 @@ function draw_grid_button()
     grid_hovered = reaper.ImGui_IsItemHovered(ctx)
 
     if grid_hovered and not ImGui.IsPopupOpen(ctx, 'grid_settings_menu') then
-        local vertical, horizontal = reaper.ImGui_GetMouseWheel(ctx)
+        local vertical, horizontal = GetScriptMouseWheel()
         if vertical ~= 0 then GridChangeDivision(vertical) end
         if horizontal ~= 0 then GridAdjustSwing(horizontal) end
     end
@@ -957,20 +1103,147 @@ function draw_grid_button()
     end
 
 
+    -- Drop stale reset locks if the popup went away mid-click.
+    if not ImGui.IsPopupOpen(ctx, 'grid_settings_menu') then
+        swing_reset_pending, grid_reset_pending = false, false
+    end
+
     if ImGui.BeginPopup(ctx, 'grid_settings_menu') then
         local _, d, s, a = reaper.GetSetProjectGrid(0, 0)
+        if d ~= d then d = 1 end
 
-        local type_w = 60
+        -- Accent colour (red) shared by the active grid-type button and the
+        -- selected option rows.
+        local accent     = rgba(195, 105, 105, 0.60)
+        local accent_hov = rgba(205, 105, 105, 0.80)
+        local accent_act = rgba(205, 105, 105, 1.00)
+
+        -- Selectable with the accent background when selected, so on/off rows
+        -- read the same as the highlighted Straight/Triplet/Dotted button.
+        local function SelectableAccent(label, selected)
+            if selected then
+                ImGui.PushStyleColor(ctx, ImGui.Col_Header(), accent)
+                ImGui.PushStyleColor(ctx, ImGui.Col_HeaderHovered(), accent_hov)
+                ImGui.PushStyleColor(ctx, ImGui.Col_HeaderActive(), accent_act)
+                ImGui.PushStyleColor(ctx, ImGui.Col_Text(), rgba(245, 245, 245, 1))
+            else
+                ImGui.PushStyleColor(ctx, ImGui.Col_Header(), rgba(100, 100, 100, 0.35))
+                ImGui.PushStyleColor(ctx, ImGui.Col_HeaderHovered(), rgba(120, 120, 120, 0.50))
+                ImGui.PushStyleColor(ctx, ImGui.Col_HeaderActive(), rgba(140, 140, 140, 0.60))
+            end
+            local clicked = ImGui.Selectable(ctx, label, selected)
+            ImGui.PopStyleColor(ctx, selected and 4 or 3)
+            return clicked
+        end
+
+        -- Slider palette: grey track with an accent-red handle.
+        local sl_bg       = rgba(70, 70, 70, 0.55)
+        local sl_bg_hov   = rgba(88, 88, 88, 0.70)
+        local sl_bg_act   = rgba(100, 100, 100, 0.85)
+        local sl_grab     = accent_hov
+        local sl_grab_act = accent_act
+
+        ImGui.PushStyleColor(ctx, ImGui.Col_FrameBg(), sl_bg)
+        ImGui.PushStyleColor(ctx, ImGui.Col_FrameBgHovered(), sl_bg_hov)
+        ImGui.PushStyleColor(ctx, ImGui.Col_FrameBgActive(), sl_bg_act)
+        ImGui.PushStyleColor(ctx, ImGui.Col_SliderGrab(), sl_grab)
+        ImGui.PushStyleColor(ctx, ImGui.Col_SliderGrabActive(), sl_grab_act)
+        -- The popup auto-sizes to its widest item: this slider width plus the
+        -- label text ("Adaptive" is the longest). Lower this to narrow the menu.
+        reaper.ImGui_PushItemWidth(ctx, 170)
+
+        -- Swing: one slider, 0 = off, negative values = reverse swing
+        local swing_on = s == 1 and (a or 0) ~= 0
+        local swing_val = swing_on and math.floor((a or 0) * 100 + 0.5) or 0
+        -- "%d%%" (not "53%") - ImGui treats the format as a printf template
+        local swing_txt = swing_on and '%d%%' or 'Off'
+        local ch_swing, new_swing = ImGui.SliderInt(ctx, 'Swing', swing_val, -100, 100, swing_txt,
+            ImGui.SliderFlags_NoInput())
+        local swing_dbl = (ImGui.IsItemHovered(ctx) or ImGui.IsItemActive(ctx))
+            and ImGui.IsMouseDoubleClicked(ctx, ImGui.MouseButton_Left())
+        if swing_reset_pending or swing_dbl then
+            swing_reset_pending = ImGui.IsMouseDown(ctx, ImGui.MouseButton_Left())
+            GridSetSwing(false) -- double-click resets to 0 (off)
+        elseif ch_swing then
+            if new_swing == 0 then
+                GridSetSwing(false)
+            else
+                GridSetSwingAmount(new_swing)
+            end
+        end
+
+        -- Fixed grid: one slider stepping through all grid divisions.
+        -- While an adaptive mode is active it owns the division, so the fixed
+        -- slider is shown read-only (dimmed) instead of fighting the adaptive one.
+        local grid_adaptive = GridGetMultiplier(false) ~= 0
+        if grid_adaptive then ImGui.BeginDisabled(ctx) end
+        local ch_grid, new_grid_idx = ImGui.SliderInt(ctx, 'Grid', GridStepIndex(d), 1, #GRID_STEPS, grid_text,
+            ImGui.SliderFlags_NoInput())
+        local grid_dbl = (ImGui.IsItemHovered(ctx) or ImGui.IsItemActive(ctx))
+            and ImGui.IsMouseDoubleClicked(ctx, ImGui.MouseButton_Left())
+        if grid_reset_pending or grid_dbl then
+            grid_reset_pending = ImGui.IsMouseDown(ctx, ImGui.MouseButton_Left())
+            GridSetFixed(1 / 8) -- double-click resets to 1/8
+        elseif ch_grid then
+            GridSetFixed(GRID_STEPS[new_grid_idx][1])
+        end
+        if grid_adaptive then ImGui.EndDisabled(ctx) end
+
+        if grid_has_adaptive then
+            DrawAdaptiveSlider('Adaptive', false)
+
+            if ImGui.BeginMenu(ctx, ' MIDI editor') then
+                DrawAdaptiveSlider('Adaptive##midi', true)
+                ImGui.EndMenu(ctx)
+            end
+        end
+
+        reaper.ImGui_PopItemWidth(ctx)
+        ImGui.PopStyleColor(ctx, 5)
+        ImGui.Separator(ctx)
+
+        -- Frame grid is not exposed through GetSetProjectGrid, use the actions:
+        -- 40904 sets the framerate grid on, 41885 toggles it back off.
+        local frame_on = reaper.GetToggleCommandState(40904) == 1 or reaper.GetToggleCommandState(41885) == 1
+        if SelectableAccent(' Frame grid', frame_on) then
+            if frame_on then
+                reaper.Main_OnCommand(41885, 0)
+            else
+                reaper.Main_OnCommand(40904, 0)
+            end
+        end
+
+        local preserve = reaper.GetExtState(GRID_EXT, 'preserve_grid_type') == '1'
+        if SelectableAccent(' Preserve grid type per size', preserve) then
+            reaper.SetExtState(GRID_EXT, 'preserve_grid_type', preserve and '0' or '1', true)
+        end
+
+        ImGui.Separator(ctx)
+
+        -- Straight/Triplet/Dotted span the whole popup width:
+        -- re-read the grid (a slider above may have changed it this frame),
+        -- then split the available row width between the three buttons.
+        local _, d_now = reaper.GetSetProjectGrid(0, 0)
+        if d_now ~= d_now then d_now = d end
         local types = {
-            { 'Straight', IsStraightGrid(d), GridSetStraight },
-            { 'Triplet',  IsTripletGrid(d),  function() GridSetKind('triplet') end },
-            { 'Dotted',   IsDottedGrid(d),   function() GridSetKind('dotted') end },
+            { 'Straight', IsStraightGrid(d_now), GridSetStraight },
+            { 'Triplet',  IsTripletGrid(d_now),  function() GridSetKind('triplet') end },
+            { 'Dotted',   IsDottedGrid(d_now),   function() GridSetKind('dotted') end },
         }
+        local avail_w = select(1, ImGui.GetContentRegionAvail(ctx)) or 0
+        if avail_w < 60 then avail_w = 250 end
+        local spacing = 2
+        if ImGui.GetStyleVar then
+            local sv = select(1, ImGui.GetStyleVar(ctx, ImGui.StyleVar_ItemSpacing()))
+            if type(sv) == 'number' then spacing = sv end
+        end
+        local type_w = (avail_w - spacing * (#types - 1)) / #types
+
         for ti, t in ipairs(types) do
             if t[2] then
-                ImGui.PushStyleColor(ctx, ImGui.Col_Button(), rgba(195, 105, 105, 0.6))
-                ImGui.PushStyleColor(ctx, ImGui.Col_ButtonHovered(), rgba(205, 105, 105, 0.8))
-                ImGui.PushStyleColor(ctx, ImGui.Col_ButtonActive(), rgba(205, 105, 105, 1))
+                ImGui.PushStyleColor(ctx, ImGui.Col_Button(), accent)
+                ImGui.PushStyleColor(ctx, ImGui.Col_ButtonHovered(), accent_hov)
+                ImGui.PushStyleColor(ctx, ImGui.Col_ButtonActive(), accent_act)
                 ImGui.PushStyleColor(ctx, ImGui.Col_Text(), rgba(224, 224, 224, 1))
             else
                 ImGui.PushStyleColor(ctx, ImGui.Col_Button(), rgba(100, 100, 100, 0.5))
@@ -980,70 +1253,6 @@ function draw_grid_button()
             if ImGui.Button(ctx, t[1], type_w) then t[3]() end
             ImGui.PopStyleColor(ctx, t[2] and 4 or 3)
             if ti < #types then ImGui.SameLine(ctx) end
-        end
-        ImGui.Separator(ctx)
-
-        if ImGui.BeginMenu(ctx, 'Swing') then
-            local swing_on = s == 1 and (a or 0) ~= 0
-            if ImGui.Selectable(ctx, 'Off', not swing_on) then GridSetSwing(false) end
-            ImGui.Separator(ctx)
-            for _, pct in ipairs({ 53, 55, 57, 59, 61, 64, 67, 70, 73, 75 }) do
-                if ImGui.Selectable(ctx, pct .. '%', swing_on and math.floor(a * 100 + 0.5) == pct) then
-                    GridSetSwingAmount(pct)
-                end
-            end
-            ImGui.Separator(ctx)
-            if ImGui.Selectable(ctx, 'Other...') then
-                local ret, val = reaper.GetUserInputs('Set swing', 1, 'Amount: (-100% to 100%)', '')
-                val = ret and tonumber(val) or nil
-                if val and val >= -100 and val <= 100 and val ~= 0 then GridSetSwingAmount(val) end
-            end
-            ImGui.EndMenu(ctx)
-        end
-
-        ImGui.Separator(ctx)
-        ImGui.TextDisabled(ctx, 'Fixed')
-        for _, f in ipairs({
-            { '1/128', 0.0078125 }, { '1/64', 0.015625 }, { '1/32', 0.03125 },
-            { '1/16',  0.0625 }, { '1/8', 0.125 }, { '1/4', 0.25 }, { '1/2', 0.5 },
-            { '1', 1 }, { '2', 2 }, { '4', 4 },
-        }) do
-            if ImGui.Selectable(ctx, f[1], GridCheckFixed(f[2])) then GridSetFixed(f[2]) end
-        end
-
-        if grid_has_adaptive then
-            ImGui.Separator(ctx)
-            ImGui.TextDisabled(ctx, 'Adaptive')
-            for _, m in ipairs({ { 'Narrowest', 1 }, { 'Narrow', 2 }, { 'Medium', 3 }, { 'Wide', 4 }, { 'Widest', 6 } }) do
-                if ImGui.Selectable(ctx, m[1], GridGetMultiplier(false) == m[2]) then
-                    GridSetAdaptive(m[2], false)
-                end
-            end
-            if ImGui.Selectable(ctx, 'Custom', GridGetMultiplier(false) == -1) then
-                GridSetAdaptive(-1, false)
-            end
-
-            if ImGui.BeginMenu(ctx, 'MIDI editor') then
-                if ImGui.Selectable(ctx, 'Fixed', GridGetMultiplier(true) == 0) then
-                    GridSetAdaptive(0, true)
-                end
-                ImGui.Separator(ctx)
-                for _, m in ipairs({ { 'Narrowest', 1 }, { 'Narrow', 2 }, { 'Medium', 3 }, { 'Wide', 4 }, { 'Widest', 6 } }) do
-                    if ImGui.Selectable(ctx, m[1], GridGetMultiplier(true) == m[2]) then
-                        GridSetAdaptive(m[2], true)
-                    end
-                end
-                if ImGui.Selectable(ctx, 'Custom', GridGetMultiplier(true) == -1) then
-                    GridSetAdaptive(-1, true)
-                end
-                ImGui.EndMenu(ctx)
-            end
-        end
-
-        ImGui.Separator(ctx)
-        local preserve = reaper.GetExtState(GRID_EXT, 'preserve_grid_type') == '1'
-        if ImGui.Selectable(ctx, 'Preserve grid type per size', preserve) then
-            reaper.SetExtState(GRID_EXT, 'preserve_grid_type', preserve and '0' or '1', true)
         end
 
         ImGui.EndPopup(ctx)
@@ -1104,6 +1313,32 @@ function draw_item_count()
 end
 
 function draw_volume_buttons(master, w)
+    -- Room inside the button after the frame padding (minus a 2px safety gap).
+    local pad = 4
+    if ImGui.GetStyleVar then
+        local fp = select(1, ImGui.GetStyleVar(ctx, ImGui.StyleVar_FramePadding()))
+        if type(fp) == 'number' then pad = fp end
+    end
+    local text_avail = math.max(0, (w or 0) - pad * 2 - 2)
+
+    -- One shared label size for the whole row: fit the widest value, so every
+    -- button shrinks by the same amount instead of each one scaling on its own.
+    local max_tw = 0
+    for _, b in ipairs(buttons) do
+        local tw = select(1, ImGui.CalcTextSize(ctx, tostring(b))) or 0
+        if tw > max_tw then max_tw = tw end
+    end
+
+    local fsz = font_size1
+    if text_avail > 0 and max_tw > text_avail then
+        local fit = text_avail / max_tw                    -- 0..1 needed to fit
+        local scale = 1 - (1 - fit) * VOL_BTN_FIT_STRENGTH -- strength applied
+        fsz = math.max(VOL_BTN_MIN_FONT, font_size1 * scale)
+    end
+    local scale_row = (fsz ~= font_size1)
+    if scale_row then ImGui.PushFont(ctx, nil, fsz) end
+
+    local hover_label = nil
     for i, b in ipairs(buttons) do
         -- local is_pdc = (i == pdc_button_idx)
         -- local is_active = (i == current_volume_idx)
@@ -1125,7 +1360,26 @@ function draw_volume_buttons(master, w)
             ImGui.PushStyleColor(ctx, ImGui.Col_ButtonHovered(), rgba(205, 105, 105, 0.8))
             ImGui.PushStyleColor(ctx, ImGui.Col_Text(), rgba(224, 224, 224, 1))
         end
+
+        -- Narrow button: scale the label down so the dB value never clips
+        -- (also keeps it mirrored on wide layouts, where size stays nominal).
         b_button = ImGui.Button(ctx, tostring(b), w, button_h)
+        -- Tiny labels: remember the hovered value so it can be shown as a
+        -- tooltip at the normal font size (drawn after PopFont below).
+        if fsz < VOL_BTN_TOOLTIP_BELOW and ImGui.IsItemHovered(ctx) then
+            hover_label = tostring(b)
+        end
+
+        -- Slight white stroke around the 0 dB button for quick orientation.
+        if b == 0 then
+            local dl = ImGui.GetWindowDrawList(ctx)
+            local x0, y0 = ImGui.GetItemRectMin(ctx)
+            local x1, y1 = ImGui.GetItemRectMax(ctx)
+            if dl and x0 and y0 and x1 and y1 then
+                ImGui.DrawList_AddRect(dl, x0 + 0.5, y0 + 0.5, x1 - 0.5, y1 - 0.5,
+                    rgba(235, 235, 235, 0.55), 3, 0, 1)
+            end
+        end
 
         if i < #buttons then ImGui.SameLine(ctx) end
         ImGui.PopID(ctx)
@@ -1163,6 +1417,11 @@ function draw_volume_buttons(master, w)
         --   SaveSettings()
         -- end
     end
+
+    if scale_row then ImGui.PopFont(ctx) end
+
+    -- Tooltip uses the normal font (pushed size was popped above).
+    if hover_label then ImGui.SetTooltip(ctx, hover_label .. ' dB') end
 end
 
 function set_correction(master, name, state)
@@ -1180,6 +1439,71 @@ function set_correction(master, name, state)
     end
 end
 
+-- Correction profiles = the plugins inside the "Corrections" container, in
+-- container order (exactly what the popup menu lists). Returned as a list of
+-- { idx, item, name } so callers can address a profile by position instead of
+-- by name (two profiles may share a name, and names are stripped of the
+-- "VST:"/"JS:" prefix here, as in the popup and in the button label).
+function get_correction_profiles()
+    local profiles = {}
+    local fx = reaper.TrackFX_AddByName(master, CORRECTION_CONTAINER_NAME, true, 0)
+    if fx == -1 then return profiles end
+    local _, count_str = reaper.TrackFX_GetNamedConfigParm(master, fx + (0x1000000), "container_count")
+    for i = 0, (tonumber(count_str) or 0) - 1 do
+        local _, item = reaper.TrackFX_GetNamedConfigParm(master, fx + (0x1000000), "container_item." .. i)
+        local _, fxname = reaper.TrackFX_GetFXName(master, item)
+        profiles[#profiles + 1] = {
+            idx = i,
+            item = item,
+            name = (fxname or ''):gsub("^%w+:%s*", ""),
+        }
+    end
+    return profiles
+end
+
+-- 1-based position of the currently enabled profile, 0 when none is (OFF).
+function get_active_correction_pos(profiles)
+    for i, p in ipairs(profiles) do
+        if reaper.TrackFX_GetEnabled(master, p.item) then return i end
+    end
+    return 0
+end
+
+-- Enables exactly the profile at `pos` and bypasses every other one, the same
+-- way a click in the popup does.
+function set_correction_profile(pos)
+    local profiles = get_correction_profiles()
+    if #profiles == 0 then return false end
+    pos = math.floor(tonumber(pos) or 0)
+    if pos < 1 then pos = 1 end
+    if pos > #profiles then pos = #profiles end
+    for i, p in ipairs(profiles) do
+        reaper.TrackFX_SetEnabled(master, p.item, i == pos)
+    end
+    return true
+end
+
+-- Mousewheel over the corrections button steps through the profiles and wraps
+-- around. OFF is not part of the cycle: the wheel always lands on a real
+-- calibration profile, while a click on the button (popup -> OFF) still works.
+-- Direction follows "Reverse mousewheel" via GetScriptMouseWheel().
+function cycle_correction_profile(delta)
+    local profiles = get_correction_profiles()
+    local n = #profiles
+    if n == 0 then return false end
+    local cur = get_active_correction_pos(profiles)
+    local pos
+    if cur == 0 then
+        -- Nothing active: first turn selects the first (or the last) profile.
+        pos = (delta > 0) and 1 or n
+    else
+        pos = cur + ((delta > 0) and 1 or -1)
+        if pos > n then pos = 1 end
+        if pos < 1 then pos = n end
+    end
+    return set_correction_profile(pos)
+end
+
 function draw_correction_single_button(w)
     local active_name = get_active_correction_name()
 
@@ -1190,6 +1514,15 @@ function draw_correction_single_button(w)
         ImGui.OpenPopup(ctx, 'corr_popup_menu')
     end
     ImGui.PopStyleColor(ctx, 2)
+
+    -- Wheel over the button = next / previous calibration profile. Must be
+    -- checked right after the button, before the popup submits any items.
+    if reaper.ImGui_IsItemHovered(ctx) then
+        local wheel = GetScriptMouseWheel()
+        if wheel ~= 0 then
+            cycle_correction_profile(wheel)
+        end
+    end
 
     if ImGui.BeginPopup(ctx, 'corr_popup_menu') then
         -- 2. Список плагинов
@@ -1263,7 +1596,7 @@ function draw_free_mode_slider(master, w)
     lowCut                 = math.max(lowCut, minFreq)
     highCut                = math.min(highCut, maxFreq)
 
-    local vertical         = reaper.ImGui_GetMouseWheel(ctx)
+    local vertical         = GetScriptMouseWheel()
     if vertical ~= 0 then
         local dir = vertical > 0 and 1 or -1
         local is_ctrl = reaper.JS_Mouse_GetState(-1) == 4
@@ -1358,10 +1691,9 @@ function draw_ab_button(master, w)
     ImGui.PushStyleColor(ctx, ImGui.Col_Button(), rgba(ab_col.r, ab_col.g, ab_col.b, 0.6))
 
     if ImGui.Button(ctx, 'AB', w, button_h) then
-        local index = reaper.TrackFX_AddByName(master, METRIC_AB, USE_METRIC_IN_MONITORINGFX, 0)
-        if index ~= -1 then
-            local mon = USE_METRIC_IN_MONITORINGFX and 0x1000000 or 0
-            reaper.TrackFX_SetParam(master, index + mon, 0, ab_state == 1 and 0 or 1)
+        local index = find_metric_ab(master)
+        if index then
+            reaper.TrackFX_SetParam(master, index, 0, ab_state == 1 and 0 or 1)
             reaper.SetExtState('MISHA_MONITOR', 'AB', ab_state == 1 and '0' or '1', true)
         end
     end
@@ -1369,23 +1701,23 @@ function draw_ab_button(master, w)
     ab_hovered = reaper.ImGui_IsItemHovered(ctx)
 
     if reaper.ImGui_IsMouseClicked(ctx, reaper.ImGui_MouseButton_Right()) and ab_hovered then
-        local index = reaper.TrackFX_AddByName(master, METRIC_AB, USE_METRIC_IN_MONITORINGFX, 0)
-        if not USE_METRIC_IN_MONITORINGFX then mon = 0 else mon = (0x1000000) end
-        reaper.TrackFX_SetOpen(master, index + mon, not reaper.TrackFX_GetOpen(master, index + mon))
+        local index = find_metric_ab(master)
+        if index then
+            reaper.TrackFX_SetOpen(master, index, not reaper.TrackFX_GetOpen(master, index))
+        end
     end
 
     if ab_hovered and ab_state == 1 then
-        local wheel = reaper.ImGui_GetMouseWheel(ctx)
+        local wheel = GetScriptMouseWheel()
         if wheel ~= 0 then
-            local index = reaper.TrackFX_AddByName(master, METRIC_AB, USE_METRIC_IN_MONITORINGFX, 0)
-            if index ~= -1 then
-                local mon = USE_METRIC_IN_MONITORINGFX and 0x1000000 or 0
-                local val = reaper.TrackFX_GetParam(master, index + mon, 4)
+            local index = find_metric_ab(master)
+            if index then
+                local val = reaper.TrackFX_GetParam(master, index, 4)
                 local cur = math.floor(val * 15 + 0.5)
                 cur = cur + (wheel > 0 and 1 or -1)
                 if cur < 0 then cur = 15 end
                 if cur > 15 then cur = 0 end
-                reaper.TrackFX_SetParam(master, index + mon, 4, cur / 15)
+                reaper.TrackFX_SetParam(master, index, 4, cur / 15)
             end
         end
     end
@@ -1473,7 +1805,7 @@ function draw_listen_buttons(master, w)
             -- When nothing is active, wheel in either direction enables
             -- the band under the cursor (except Free).
             if reaper.ImGui_IsItemHovered(ctx) then
-                local lb_wheel = reaper.ImGui_GetMouseWheel(ctx)
+                local lb_wheel = GetScriptMouseWheel()
                 if lb_wheel ~= 0 then
                     local wheel_last = #listen_buttons - 1 -- High; Free can't be entered via wheel
                     local cur = ext or 0
@@ -1538,9 +1870,10 @@ function draw_listen_buttons(master, w)
 
     if reaper.ImGui_IsMouseClicked(ctx, reaper.ImGui_MouseButton_Right()) then
         if ab_hovered then
-            local index = reaper.TrackFX_AddByName(master, METRIC_AB, USE_METRIC_IN_MONITORINGFX, 0)
-            if not USE_METRIC_IN_MONITORINGFX then mon = 0 else mon = (0x1000000) end
-            reaper.TrackFX_SetOpen(master, index + mon, not reaper.TrackFX_GetOpen(master, index + mon))
+            local index = find_metric_ab(master)
+            if index then
+                reaper.TrackFX_SetOpen(master, index, not reaper.TrackFX_GetOpen(master, index))
+            end
         end
     end
 end
@@ -1826,7 +2159,7 @@ function draw_refs_button(w)
         ImGui.EndPopup(ctx)
     end
     if hovered then
-        local wheel = reaper.ImGui_GetMouseWheel(ctx)
+        local wheel = GetScriptMouseWheel()
         if wheel > 0 then
             solo_adjacent_reference(1)
         elseif wheel < 0 then
@@ -1888,6 +2221,10 @@ local CH_LISTEN_COLORS = {
     { 170, 130, 200 }, -- Swap: purple
 }
 local CH_SOLO_PARAM = 5
+-- Mode that was active when the mouse button went down on the slider. While the
+-- button is still held, the slider keeps reporting this mode from the grab
+-- position; those reports are ignored so they can't undo the Stereo reset.
+local ch_press_mode = nil
 
 function get_channel_mode(master)
     local index = reaper.TrackFX_AddByName(master, controller_fx, true, 0)
@@ -1933,7 +2270,30 @@ function draw_channel_listen(master)
     local changed, new_mode = reaper.ImGui_SliderInt(ctx, '##ch_listen', mode, 0, #CH_LISTEN_MODES - 1, '')
     reaper.ImGui_PopItemWidth(ctx)
     ImGui.PopStyleColor(ctx, 5)
-    if changed then set_channel_mode(master, new_mode) end
+
+    -- Clicking the already active mode a second time resets Channel Listen to
+    -- Stereo. This is evaluated on mouse-down, so the switch happens on the same
+    -- frame as the click instead of waiting for the mouse release: if the click
+    -- did not change the mode, it landed on the active segment.
+    local ch_clicked = reaper.ImGui_IsItemClicked(ctx, reaper.ImGui_MouseButton_Left())
+    if ch_clicked then ch_press_mode = mode end
+
+    if ch_clicked and new_mode == mode and mode ~= 0 then
+        set_channel_mode(master, 0)
+        mode = 0                      -- draw the strip as Stereo this same frame
+        mode_col = CH_LISTEN_COLORS[1]
+    elseif changed then
+        -- While the mouse is still held down, the slider keeps re-reporting the
+        -- mode it was pressed on (the grab follows the cursor), which would
+        -- immediately undo the reset above. Ignore exactly that value; as soon
+        -- as the cursor moves to another segment the new mode is applied and
+        -- normal dragging resumes.
+        if ch_press_mode == nil or new_mode ~= ch_press_mode then
+            set_channel_mode(master, new_mode)
+            if ch_press_mode ~= nil then ch_press_mode = nil end
+        end
+    end
+    if not reaper.ImGui_IsItemActive(ctx) then ch_press_mode = nil end
 
     -- Mode strip: 7 colored segments over the slider width, active one brighter.
     -- Inset by 2px on each side so the outer segments align with the slider grab area.
@@ -1970,11 +2330,13 @@ function draw_channel_listen(master)
     local label = CH_LISTEN_MODES[mode + 1] or '?'
     local ltw, lth = reaper.ImGui_CalcTextSize(ctx, label)
     if reaper.ImGui_IsItemHovered(ctx) then
-        local wheel = reaper.ImGui_GetMouseWheel(ctx)
+        local wheel = GetScriptMouseWheel()
+        local mode_count = #CH_LISTEN_MODES
+        -- Wrap around in both directions: last -> first and first -> last.
         if wheel > 0 then
-            set_channel_mode(master, math.min(mode + 1, #CH_LISTEN_MODES - 1))
+            set_channel_mode(master, (mode + 1) % mode_count)
         elseif wheel < 0 then
-            set_channel_mode(master, math.max(mode - 1, 0))
+            set_channel_mode(master, (mode - 1) % mode_count)
         end
         ImGui.PushFont(ctx, font2, font_size2)
         reaper.ImGui_DrawList_AddText(draw_list, ix0 + (total_w - ltw) / 2,
@@ -2204,12 +2566,26 @@ function DrawSettingsWindow()
                 SaveSettings()
             end
 
-            local changed_mon, new_mon = reaper.ImGui_Checkbox(ctx, "Metric AB in Monitoring FX",
-                USE_METRIC_IN_MONITORINGFX)
-            if changed_mon then
-                USE_METRIC_IN_MONITORINGFX = new_mon
+            local changed_custom_ab, new_custom_ab = reaper.ImGui_Checkbox(ctx,
+                "Use custom name for MetricAB", USE_CUSTOM_METRIC_AB)
+            if changed_custom_ab then
+                USE_CUSTOM_METRIC_AB = new_custom_ab
                 SaveSettings()
             end
+
+            -- Custom MetricAB plugin name. The script looks for it on the master
+            -- track first and falls back to Monitoring FX automatically.
+            reaper.ImGui_PushItemWidth(ctx, 140)
+            if USE_CUSTOM_METRIC_AB then
+                local changed_ab_name, new_ab_name = reaper.ImGui_InputText(ctx, "MetricAB plugin name", METRIC_AB)
+                if changed_ab_name then
+                    METRIC_AB = new_ab_name
+                    SaveSettings()
+                end
+            else
+                reaper.ImGui_Text(ctx, "MetricAB plugin name: " .. METRIC_AB_DEFAULT)
+            end
+            reaper.ImGui_PopItemWidth(ctx)
 
             local changed, new_text = reaper.ImGui_InputText(ctx, "Volume Buttons", buttons_text)
             if changed then buttons_text = new_text end
@@ -2327,6 +2703,11 @@ function DrawSettingsWindow()
                 DISABLE_CORR_ON_START = dco; SaveSettings()
             end
 
+            local changed_rw, rw = reaper.ImGui_Checkbox(ctx, "Reverse mousewheel", REVERSE_MOUSEWHEEL)
+            if changed_rw then
+                REVERSE_MOUSEWHEEL = rw; SaveSettings()
+            end
+
             local free_mode_pos_txt = { [0] = 'Top', [1] = 'Bottom', [2] = 'In line' }
             local changed_fmp, fmp = reaper.ImGui_SliderInt(ctx, "Free mode slider position", FREE_MODE_POS, 0, 2,
                 free_mode_pos_txt[FREE_MODE_POS] or '?')
@@ -2374,7 +2755,9 @@ function DrawSettingsWindow()
                 buttons = { -32, -24, -14, -8, -4, 0, 4, 12, 18 }
                 buttons_text = ButtonsToString(buttons)
                 USE_METRICAB = false
-                USE_METRIC_IN_MONITORINGFX = true
+                USE_CUSTOM_METRIC_AB = false
+                REVERSE_MOUSEWHEEL = false
+                METRIC_AB = METRIC_AB_DEFAULT
                 USE_GRID_BOX = true
                 pw = 600
                 unit_w = 45
@@ -2394,6 +2777,26 @@ end
 function draw_settings_button(settings_w)
     if reaper.ImGui_Button(ctx, "?", settings_w, button_h) then
         show_settings_window = not show_settings_window
+    end
+
+    -- Wheel over the "?" button steps through the active layers, wrapping
+    -- inside 1..MAX_LAYERS ("Active Layers" in Settings -> Advanced), so the
+    -- wheel can never land on a layer that is switched off. Direction follows
+    -- "Reverse mousewheel" via GetScriptMouseWheel(). The layer-switch
+    -- bookkeeping (stash the old layer's width, restore the new one's, re-fit
+    -- the window) happens at the top of the next frame, exactly like a
+    -- right-click layer switch.
+    if reaper.ImGui_IsItemHovered(ctx) then
+        local wheel = GetScriptMouseWheel()
+        if wheel ~= 0 and MAX_LAYERS > 1 then
+            local next_layer = current_layer + ((wheel > 0) and 1 or -1)
+            if next_layer > MAX_LAYERS then next_layer = 1 end
+            if next_layer < 1 then next_layer = MAX_LAYERS end
+            if next_layer ~= current_layer then
+                current_layer = next_layer
+                SaveSettings()
+            end
+        end
     end
 end
 
@@ -2559,10 +2962,11 @@ local SETTINGS_W, AB_REF_W = 16, 24
 -- One spec drives both width calculation (row_layout) and drawing (Main),
 -- so they can never drift apart. To add/change a module, edit build_row()
 -- only. With every module enabled the row is:
--- settings = corrections = volume = listen = channel = grid = AB monfx refs = itemcount = meter
+-- settings = corrections = volume = listen = channel = grid = AB R = monfx = itemcount = meter
 -- "=" is exactly one inter-module gap (trailing SameLine + Dummy + SameLine).
 -- No gaps at row edges: length is computed exactly from modules + gaps.
--- Group members (AB/monfx/refs) join by bare SameLine. Invisible entries
+-- Group members join by bare SameLine: AB + R form one tight pair ("| AB R |"),
+-- the monitoring-FX presets their own cluster after it. Invisible entries
 -- (flag off, empty group) contribute no gaps, never two gaps in a row.
 
 function draw_monfx_button(mp)
@@ -2638,12 +3042,12 @@ local function build_row()
 
     if USE_GRID_BOX then
         entries[#entries + 1] = {
-            fixed = grid_width,
+            fixed = get_grid_button_width(),
             draw = function() draw_grid_button() end,
         }
     end
-
-    -- switches group: AB + monitoring FX + refs, single gaps around the group
+    -- AB + refs: one tight pair, joined by a bare SameLine so the two switch
+    -- buttons read as a single unit ("| AB R |") with a gap on either side.
     do
         local members = {}
         if USE_METRICAB_SWITCH then
@@ -2652,6 +3056,17 @@ local function build_row()
                 draw = function() draw_ab_button(master, AB_REF_W) end,
             }
         end
+        if USE_REFS_SWITCH then
+            members[#members + 1] = {
+                fixed = AB_REF_W,
+                draw = function() draw_refs_button(AB_REF_W) end,
+            }
+        end
+        if #members > 0 then entries[#entries + 1] = { group = members } end
+    end
+    -- switches group: the monitoring-FX preset buttons, their own tight cluster
+    do
+        local members = {}
         if USE_MONFX and mon_fx_presets then
             for _, mp in ipairs(mon_fx_presets) do
                 if mp.name ~= '' then
@@ -2663,12 +3078,6 @@ local function build_row()
                     }
                 end
             end
-        end
-        if USE_REFS_SWITCH then
-            members[#members + 1] = {
-                fixed = AB_REF_W,
-                draw = function() draw_refs_button(AB_REF_W) end,
-            }
         end
         if #members > 0 then entries[#entries + 1] = { group = members } end
     end
@@ -2792,6 +3201,12 @@ local last_real_ph = nil -- real window height from previous frame (to detect ma
 
 function loop()
     master              = reaper.GetMasterTrack()
+    -- The layer this frame's row is actually built for. The layer-switch click
+    -- below advances current_layer *after* the row has been laid out, so the
+    -- button unit measured at the end of this frame still belongs to this
+    -- layer. Storing it under current_layer is what used to wipe the width of
+    -- the layer we had just left.
+    local laid_out_layer = current_layer
     local layout        = layers[current_layer]
     USE_VOLUME_BUTTONS  = layout.vol
     USE_LISTEN_BANDS    = layout.lis
@@ -2804,7 +3219,9 @@ function loop()
     USE_MONFX           = layout.monfx
     USE_METER           = layout.mtr
     -- Layer switch: stash the old layer's stretch, restore the new one's,
-    -- then re-fit the window to it.
+    -- then re-fit the window to it. The stash writes to last_layer_idx (the
+    -- layer that was laid out), never to current_layer, so the slot we write
+    -- is never the slot we are about to read.
     last_layer_idx = last_layer_idx or current_layer
     if current_layer ~= last_layer_idx then
         if tonumber(ui_unit) then layer_units[last_layer_idx] = ui_unit end
@@ -2815,6 +3232,7 @@ function loop()
         end
         last_layer_idx = current_layer
         should_resize = true
+        SaveLayerUnits()
     end
     mtr_update()
     mtr_show_now = mtr_should_show()
@@ -2928,10 +3346,16 @@ function loop()
         end
 
         local dynamic_area = win_content_w - (snap_f + snap_a)
-        unit_w = (snap_u > 0) and (dynamic_area / snap_u) or 45
-        if unit_w < 10 then unit_w = 10 end
-        if unit_w > 300 then unit_w = 300 end
-        ui_unit = unit_w
+        if snap_u > 0 then
+            unit_w = dynamic_area / snap_u
+            if unit_w < 10 then unit_w = 10 end
+            if unit_w > 300 then unit_w = 300 end
+            ui_unit = unit_w
+        end
+        -- With no unit-based button in this layer there is nothing to measure:
+        -- keep the unit we already have instead of forcing the 45 default,
+        -- which used to be stored as this layer's width (and, because of the
+        -- stale index, as the next layer's width too).
 
         Main()
         reaper.ImGui_End(ctx)
@@ -2945,12 +3369,10 @@ function loop()
     reaper.ImGui_PopFont(ctx)
 
     last_snap_f, last_snap_u, last_snap_a, last_window_h = snap_f, snap_u, snap_a, window_h
-    if tonumber(ui_unit) then layer_units[current_layer] = ui_unit end
+    if tonumber(ui_unit) then layer_units[laid_out_layer] = ui_unit end
 
     if open then reaper.defer(loop) end
 end
-
---master = reaper.GetMasterTrack()
 
 if DISABLE_CORR_ON_START then
     master = reaper.GetMasterTrack()
@@ -2965,6 +3387,7 @@ reaper.atexit(function()
     if uw then
         reaper.SetExtState(SECTION, 'UNIT_W', string.format('%.3f', uw), true)
     end
+    SaveLayerUnits()
 end)
 
 loop()
