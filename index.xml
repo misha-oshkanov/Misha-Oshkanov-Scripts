@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="Misha-Oshkanov-Scripts" commit="b443b8d489786b7d39dfbfe304d76fa355bcf015">
+<index version="1" name="Misha-Oshkanov-Scripts" commit="9a1360128e581d2a82374c832354c4563b4e1324">
   <category name="Effects">
     <reapack name="Dimmer Trim..jsfx" type="effect" desc="Dimmer Trim">
       <version name="1.0" author="Cockos" time="2024-09-04T10:06:52Z">
@@ -532,26 +532,37 @@
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/b6df32122125624932b5f0d9d7f3539ca11eaadd/ReaScripts/Rendering/misha%20-%20smart%20render%20area.lua</source>
       </version>
     </reapack>
-    <reapack name="misha - smart render to lane.lua" type="script" desc="Smart Render to new lane (Razor or item selection)">
+    <reapack name="misha - smart render first fx to lane.lua" type="script" desc="Render first FX to lane">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
-{\pard \ql \f0 \sa180 \li0 \fi0 Add razor edit area or select some items to render it to new lane and solo this lane Use targetFXNames table to toggle bypass of everything except plugins in this table before render and set it back online after the render Works with comping and automatically adds new item to comp if there is a vsti on track, all other fxs will be bypassed during render\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Renders selected items (or razor edit areas) through FX to a new lane on the same track. Plugins listed in targetFXNames are rendered in chain order and bypassed after the render, so you can print several effects at once and keep them out of the way afterwards. If none of the whitelisted plugins are found on a track, only FX #0 is rendered (legacy behavior). All other FX, active envelopes and track volume/pan/width are bypassed during rendering, then restored. The render is placed on a fresh fixed lane and respects comping (activates the new lane as comp lane). Rendered takes keep their original name and get a prefix with the plugin initial(s) and render pass, e.g. "M1 - 20_LeadVox2.wav". On later render passes (pass 2+) with more than one lane already and comping off, a Yes/No prompt asks whether to turn comping on.\par}
 }
 ]]></description>
       </metadata>
-      <version name="1.0" author="Misha Oshkanov" time="2026-03-02T10:34:43Z">
-        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/b6df32122125624932b5f0d9d7f3539ca11eaadd/ReaScripts/Rendering/misha%20-%20smart%20render%20to%20lane.lua</source>
+      <version name="1.3" author="Misha Oshkanov" time="2026-11-15T10:23:03Z">
+        <changelog><![CDATA[+ razor edit areas are rendered too; on razor tracks all items are deselected first (razor takes precedence)
++ comping prompt only appears when the track already has more than one lane
++ on later passes, asks whether to turn comping on when it is off (Yes/No)
++ FX names are cleaned like in Master FX Inverter Panel ("VST3: Melodyne (Celemony)" -> "Melodyne")
++ take names now keep the original name and get a prefix: plugin initial(s) + render pass ("M1 - ...")
++ whitelisted plugins (targetFXNames): render multiple FX and bypass them afterwards
++ comping support
++ proper new-lane placement (same lane mechanism as Smart render to lane)]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/09146a6c4c7a49b8f8769aca46c273947367fbfa/ReaScripts/Rendering/misha%20-%20smart%20render%20first%20fx%20to%20lane.lua</source>
       </version>
-      <version name="1.1" author="Misha Oshkanov" time="2026-03-02T11:01:07Z">
-        <changelog><![CDATA[fix comping lane solo]]></changelog>
-        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/1993dd1cf1c04621c4a43a8ac2840757faec721f/ReaScripts/Rendering/misha%20-%20smart%20render%20to%20lane.lua</source>
-      </version>
-      <version name="1.2" author="Misha Oshkanov" time="2026-03-02T11:44:36Z">
-        <changelog><![CDATA[fix track fx bypass if vsti on track]]></changelog>
-        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/c21c1c4a66a007c714cbd5e72d7a84b761d60f99/ReaScripts/Rendering/misha%20-%20smart%20render%20to%20lane.lua</source>
+      <version name="1.3.1" author="Misha Oshkanov" time="2026-11-15T10:27:12Z">
+        <changelog><![CDATA[+ razor edit areas are rendered too; on razor tracks all items are deselected first (razor takes precedence)
++ comping prompt only appears when the track already has more than one lane
++ on later passes, asks whether to turn comping on when it is off (Yes/No)
++ FX names are cleaned like in Master FX Inverter Panel ("VST3: Melodyne (Celemony)" -> "Melodyne")
++ take names now keep the original name and get a prefix: plugin initial(s) + render pass ("M1 - ...")
++ whitelisted plugins (targetFXNames): render multiple FX and bypass them afterwards
++ comping support
++ proper new-lane placement (same lane mechanism as Smart render to lane)]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/9a1360128e581d2a82374c832354c4563b4e1324/ReaScripts/Rendering/misha%20-%20smart%20render%20first%20fx%20to%20lane.lua</source>
       </version>
     </reapack>
   </category>
@@ -721,20 +732,6 @@
       </metadata>
       <version name="1.3.1" author="Misha Oshkanov" time="2025-08-08T08:11:09Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/dc901333de2c146554d2963963589b73847fc17c/ReaScripts/Track%20and%20items/misha%20-%20nudge%20volume%20up%20(tracks,%20razor,%20and%20envelopes).lua</source>
-      </version>
-    </reapack>
-    <reapack name="misha - render first fx to lane.lua" type="script" desc="Render first FX to lane without affecting original track">
-      <metadata>
-        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
-{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
-\widowctrl\hyphauto
-
-{\pard \ql \f0 \sa180 \li0 \fi0 Renders selected items through the first FX plugin to a new lane on the same track. Bypasses all other FX and envelopes during rendering, then restores them. Creates a colored rendered copy in a new fixed lane with original track settings preserved.\par}
-}
-]]></description>
-      </metadata>
-      <version name="1.0" author="Misha Oshkanov" time="2026-06-16T20:19:04Z">
-        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/32ed5655c4bee12d6c0493b6bbaac721bbd6c1fe/ReaScripts/Track%20and%20items/misha%20-%20render%20first%20fx%20to%20lane.lua</source>
       </version>
     </reapack>
     <reapack name="misha - smart split items at mouse (contextual selection).lua" type="script" desc="Split item at mouse cursor - select left (top) or right (bottom) part">
