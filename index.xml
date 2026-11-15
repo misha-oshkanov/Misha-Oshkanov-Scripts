@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="Misha-Oshkanov-Scripts" commit="9a1360128e581d2a82374c832354c4563b4e1324">
+<index version="1" name="Misha-Oshkanov-Scripts" commit="4d09fc5c77e42de63e1e621be3a258a3c30a58c1">
   <category name="Effects">
     <reapack name="Dimmer Trim..jsfx" type="effect" desc="Dimmer Trim">
       <version name="1.0" author="Cockos" time="2024-09-04T10:06:52Z">
@@ -563,6 +563,18 @@
 + comping support
 + proper new-lane placement (same lane mechanism as Smart render to lane)]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/9a1360128e581d2a82374c832354c4563b4e1324/ReaScripts/Rendering/misha%20-%20smart%20render%20first%20fx%20to%20lane.lua</source>
+      </version>
+      <version name="1.3.2" author="Misha Oshkanov" time="2026-11-15T12:43:36Z">
+        <changelog><![CDATA[+ re-rendering a rendered take no longer stacks prefixes ("M2 - M1 - name" -> "M2 - name")
++ razor edit areas are rendered too; on razor tracks all items are deselected first (razor takes precedence)
++ comping prompt only appears when the track already has more than one lane
++ on later passes, asks whether to turn comping on when it is off (Yes/No)
++ FX names are cleaned like in Master FX Inverter Panel ("VST3: Melodyne (Celemony)" -> "Melodyne")
++ take names now keep the original name and get a prefix: plugin initial(s) + render pass ("M1 - ...")
++ whitelisted plugins (targetFXNames): render multiple FX and bypass them afterwards
++ comping support
++ proper new-lane placement (same lane mechanism as Smart render to lane)]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4d09fc5c77e42de63e1e621be3a258a3c30a58c1/ReaScripts/Rendering/misha%20-%20smart%20render%20first%20fx%20to%20lane.lua</source>
       </version>
     </reapack>
   </category>
