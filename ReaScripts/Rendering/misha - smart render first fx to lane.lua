@@ -1,6 +1,6 @@
 -- @description Render first FX to lane
 -- @author Misha Oshkanov
--- @version 1.3.1
+-- @version 1.3.2
 -- @about
 --  Renders selected items (or razor edit areas) through FX to a new lane on the same track.
 --  Plugins listed in targetFXNames are rendered in chain order and bypassed after the render,
@@ -13,6 +13,7 @@
 --  On later render passes (pass 2+) with more than one lane already and comping off,
 --  a Yes/No prompt asks whether to turn comping on.
 -- @changelog
+--  + re-rendering a rendered take no longer stacks prefixes ("M2 - M1 - name" -> "M2 - name")
 --  + razor edit areas are rendered too; on razor tracks all items are deselected first (razor takes precedence)
 --  + comping prompt only appears when the track already has more than one lane
 --  + on later passes, asks whether to turn comping on when it is off (Yes/No)
@@ -413,6 +414,18 @@ function save_source_takes(track)
     return sources
 end
 
+-- Removes existing render prefixes ("M2 - M1 - name" -> "name") so re-rendering doesn't stack prefixes
+function strip_render_prefix(name)
+    if not name then return name end
+    local stripped = name
+    while true do
+        local next_name = stripped:gsub("^%u+%s*%d+%s*%-%s*", "")
+        if next_name == stripped then break end
+        stripped = next_name
+    end
+    return stripped
+end
+
 -- Original take name of the source item a rendered item came from (best time overlap)
 function source_take_name(sources, item)
     local pos = reaper.GetMediaItemInfo_Value(item, 'D_POSITION')
@@ -582,6 +595,7 @@ function main()
                 if take then
                     local old_name = source_take_name(entry.sources, new_item)
                     if not old_name then old_name = reaper.GetTakeName(take) end
+                    old_name = strip_render_prefix(old_name)
                     if old_name == "" then old_name = "render" end
                     reaper.GetSetMediaItemTakeInfo_String(take, "P_NAME", prefix .. old_name, true)
                 end
