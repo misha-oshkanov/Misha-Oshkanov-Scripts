@@ -1,6 +1,6 @@
--- @description Render first FX to lane without affecting original track
+-- @description Render first FX to lane
 -- @author Misha Oshkanov
--- @version 1.3
+-- @version 1.3.1
 -- @about
 --  Renders selected items (or razor edit areas) through FX to a new lane on the same track.
 --  Plugins listed in targetFXNames are rendered in chain order and bypassed after the render,
@@ -29,6 +29,7 @@ local targetFXNames = { "Melodyne", "DynAssist", "Revoice", "Vovious", "kontakt"
 
 -- ADD_TAIL = false
 TAIL = 5000
+USE_WV = false
 
 function print(msg) reaper.ShowConsoleMsg(tostring(msg) .. '\n') end
 
@@ -160,6 +161,11 @@ function set_razor_render_settings(S,render_name)
     -- retval, retvals_csv = reaper.GetUserInputs( 'Render first FX to lane', 1, 'Add Tail?', 5000 )
     -- if retval then ADD_TAIL = true TAIL = retvals_csv else ADD_TAIL = false end
     ADD_TAIL = false
+    if USE_WV then
+        render_format = "a3B2dwQAAAABAAAAAAAAAAMAAAA"
+    else
+        render_format = "wav"
+    end
 
     reaper.GetSetProjectInfo(0,"RENDER_SETTINGS",   4096 | 16, 1)
     reaper.GetSetProjectInfo(0,"RENDER_NORMALIZE",  0, 1)
@@ -171,7 +177,7 @@ function set_razor_render_settings(S,render_name)
     reaper.GetSetProjectInfo(0,"RENDER_CHANNELS"      ,2  ,1)
     reaper.GetSetProjectInfo(0,"RENDER_ADDTOPROJ"     ,1 ,1)
 
-    reaper.GetSetProjectInfo_String(0,"RENDER_FORMAT",  'a3B2dwQAAAABAAAAAAAAAAMAAAA='   ,1)
+    reaper.GetSetProjectInfo_String(0,"RENDER_FORMAT",  render_format   ,1)
     reaper.GetSetProjectInfo_String(0,"RENDER_FORMAT2",  ''   ,1)
     reaper.GetSetProjectInfo_String(0,"RENDER_FILE"   ,     'Media/lane render/'    ,1)
     reaper.GetSetProjectInfo_String(0,"RENDER_PATTERN",     render_name    ,    1)
