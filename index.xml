@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="Misha-Oshkanov-Scripts" commit="4d09fc5c77e42de63e1e621be3a258a3c30a58c1">
+<index version="1" name="Misha-Oshkanov-Scripts" commit="935bf4ca571399a38aaf58f374afb08936009f5f">
   <category name="Effects">
     <reapack name="Dimmer Trim..jsfx" type="effect" desc="Dimmer Trim">
       <version name="1.0" author="Cockos" time="2024-09-04T10:06:52Z">
@@ -1074,6 +1074,21 @@ font button fix]]></changelog>
       <version name="0.1" author="Misha Oshkanov" time="2026-11-14T18:26:44Z">
         <changelog><![CDATA[initial version]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/b443b8d489786b7d39dfbfe304d76fa355bcf015/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20Shortcut%20-%20Channel%20Listen%20Side.lua</source>
+      </version>
+    </reapack>
+    <reapack name="misha - Monitor Volume Controller Shortcut - Channel Listen Stereo.lua" type="script" desc="Monitor Volume Controller Shortcut - Channel Listen Mid">
+      <metadata>
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 Toggles Channel Listen to "Mid" (Channel Solo slider of the Monitor Volume Controller plugin). Pressing the shortcut while Mid is already active resets Channel Listen back to Stereo, same behaviour as clicking the active mode in the Monitor Controller panel.\par}
+}
+]]></description>
+      </metadata>
+      <version name="0.1" author="Misha Oshkanov" time="2026-11-26T11:10:41Z">
+        <changelog><![CDATA[initial version]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/935bf4ca571399a38aaf58f374afb08936009f5f/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20Shortcut%20-%20Channel%20Listen%20Stereo.lua</source>
       </version>
     </reapack>
     <reapack name="misha - Monitor Volume Controller Shortcut - Channel Listen Swap.lua" type="script" desc="Monitor Volume Controller Shortcut - Channel Listen Swap">
