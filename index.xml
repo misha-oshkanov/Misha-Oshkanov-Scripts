@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="Misha-Oshkanov-Scripts" commit="935bf4ca571399a38aaf58f374afb08936009f5f">
+<index version="1" name="Misha-Oshkanov-Scripts" commit="a50f1cda636b0fba416927ce3c62bda7daba6907">
   <category name="Effects">
     <reapack name="Dimmer Trim..jsfx" type="effect" desc="Dimmer Trim">
       <version name="1.0" author="Cockos" time="2024-09-04T10:06:52Z">
@@ -1316,6 +1316,37 @@ Added "Use custom name for MetricAB" option: off uses "ADPTR MetricAB", on uses 
 MetricAB plugin name is saved to extstate
 fixed Use Metric AB instead of JS setting save]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/b443b8d489786b7d39dfbfe304d76fa355bcf015/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller.lua</source>
+      </version>
+    </reapack>
+    <reapack name="misha - Notes.lua" type="script" desc="Project notes with checkboxes, clickable timecodes and bulk import">
+      <metadata>
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 Notes\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Project notes panel built on ReaImGui. Notes can be checked off, colored, reordered, and jumped to via clickable timecodes; a bulk import dialog turns pasted text into notes.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Notes are stored in the project's extension state (section MISHA_NOTES, key PROJECT::notes) and are saved with the project (.RPP) - save the project to keep the notes after closing REAPER. The native REAPER project notes field is not used anymore. Older versions stored the block in the native project notes field; such a block is migrated to the ext state on first load, and the rest of the native notes is left as-is.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Usage:\par}
+{\pard \ql \f0 \sa0 \li720 \fi-360 \bullet \tx360\tab \endash \tx360\tab button (bottom center): add a new note (opens the editor)\sa180\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab double-click a note: edit it (or right-click > Edit note)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab checkbox: mark done - the note is greyed out\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab click a timecode: go there (edit+play cursor, project time offset projtimeoffs applied)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab drag a note: reorder it (a line shows where it will land)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab right-click a note: Edit / Delete + color palettes (note background and checkbox colors)\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab ::: button (header): Delete all notes / Delete completed notes\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Import bulk text...: paste a big text, set split dividers by clicking [+] on a line (click a divider to remove it), then Import\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Recognised timecodes:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 4:14 04:14 4-14 4.14 1:02:03 1.02.03 (seconds always 2 digits and < 60; "4:14.5" fraction is supported). Ranges like 14.00-14-35 render as two separate links (14.00 and 14-35), each jumping to its own end; the dash between stays plain.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel2 \b \fs28 Requirements:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab REAPER v7 or higher\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab ReaImGui extension\sa180\par}
+}
+]]></description>
+      </metadata>
+      <version name="1.0" author="Misha Oshkanov" time="2026-12-18T05:30:18Z">
+        <changelog><![CDATA[initial release]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/a50f1cda636b0fba416927ce3c62bda7daba6907/ReaScripts/UI%20Utilities/misha%20-%20Notes.lua</source>
       </version>
     </reapack>
     <reapack name="misha - project work timer.lua" type="script" desc="Project Work Timer: Smart time tracker with tags, afk and focus detection and alarms">
