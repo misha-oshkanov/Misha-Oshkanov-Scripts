@@ -1,6 +1,6 @@
 -- @description Project notes with checkboxes, clickable timecodes and bulk import
 -- @author Misha Oshkanov
--- @version 1.0
+-- @version 1.1
 -- @about
 --   # Notes
 --   Project notes panel built on ReaImGui. Notes can be checked off, colored,
@@ -85,7 +85,7 @@ local COL_TEXT_DONE = 0x9AA0A8FF
 local COL_TC = 0x82CACFFF        -- timecode link (sky blue)
 local COL_TC_DONE = 0x788AA7FF   -- timecode link on a done note
 local COL_ADD_BUTTON = 0x2F6B80FF -- "+ Add note" button
-local COL_CHECKMARK = 0x3A8299FF  -- checkmark: a bit brighter than the add button
+local COL_CHECKMARK = 0x4A94ADFF  -- checkmark: a bit brighter than the add button
 local COL_BORDER = 0x3B3F46FF      -- visible note-card border
 local COL_BORDER_DONE = 0x282B30FF -- darker border for completed notes
 local COL_BORDER_CLEAR = 0x3B3F4600 -- same colour, alpha 0 (notes-list frame)
@@ -491,7 +491,6 @@ local function parse_state(raw)
     if inner ~= nil then
         notes = parse_block(inner)
     else
-        -- tolerate a bare list of @@MISHA_NOTE lines in the ext state
         notes = parse_block(raw)
     end
     last_raw = raw
@@ -518,8 +517,6 @@ local function load_notes()
         return
     end
 
-    -- No ext state yet: move an old <MISHA_NOTES> block out of the native
-    -- project notes field. Everything outside the block stays where it is.
     local native = reaper.GetSetProjectNotes(proj, false, "") or ""
     local outside, inner = extract_block(native)
     if inner == nil then
@@ -540,6 +537,170 @@ local function load_notes()
         -- the next run can try again instead of losing the notes.
         last_raw = nil
     end
+end
+
+-- ------------------------------------------------------------------
+-- Timecode markers
+-- ------------------------------------------------------------------
+local MARKERS_ON_KEY = "PROJECT::markers_on"
+local MARKER_IDS_KEY = "PROJECT::marker_ids"
+local MARKER_ID_BASE = 200
+local MARKER_WORDS = 10
+local MARKER_DEFAULT_COLOR = "3A8299" -- bluish, a bit brighter than "+ Add note" button
+local MARKER_DONE_COLOR = "82C97B" -- green for completed notes
+
+local markers_on = false
+local note_marker_ids = {}
+
+local function read_ext(key)
+    if not reaper.GetProjExtState then return "" end
+    local proj = reaper.EnumProjects(-1, '') or 0
+    local _, val = reaper.GetProjExtState(proj, EXT_SECTION, key)
+    return val or ""
+end
+
+local function write_ext(key, val)
+    if not reaper.SetProjExtState then return end
+    local proj = reaper.EnumProjects(-1, '') or 0
+    reaper.SetProjExtState(proj, EXT_SECTION, key, val)
+end
+
+local function save_marker_state()
+    local ids = {}
+    for _, id in ipairs(note_marker_ids) do ids[#ids + 1] = tostring(id) end
+    write_ext(MARKER_IDS_KEY, table.concat(ids, ","))
+    write_ext(MARKERS_ON_KEY, markers_on and "1" or "0")
+end
+
+local function load_marker_state()
+    markers_on = read_ext(MARKERS_ON_KEY) == "1"
+    note_marker_ids = {}
+    for tok in read_ext(MARKER_IDS_KEY):gmatch("%d+") do
+        note_marker_ids[#note_marker_ids + 1] = tonumber(tok)
+    end
+end
+
+local function hex_to_marker_color(hex)
+    local r = tonumber(hex:sub(1, 2), 16) or 0
+    local g = tonumber(hex:sub(3, 4), 16) or 0
+    local b = tonumber(hex:sub(5, 6), 16) or 0
+    if reaper.ColorToNative then
+        return reaper.ColorToNative(r, g, b) | 0x1000000
+    end
+    return (r | (g << 8) | (b << 16)) | 0x1000000
+end
+
+-- Up to MARKER_WORDS words following a timecode, stopping at the end of
+-- the line. A range's dash/second endpoint is skipped so the words after
+-- the range name it. Non-ASCII words (Cyrillic etc.) count as words too.
+local function extract_words_after(text, pos)
+    local words = {}
+    local i, n = pos, #text
+    local tail_len = parse_range_tail(text, pos)
+    if tail_len then i = pos + tail_len end
+    while i <= n and #words < MARKER_WORDS do
+        local c = text:sub(i, i)
+        if c == "\n" or c == "\r" then break end
+        if c == " " or c == "\t" then
+            i = i + 1
+        else
+            local j = i
+            while j <= n do
+                local ch = text:sub(j, j)
+                if ch == " " or ch == "\t" or ch == "\n" or ch == "\r" then
+                    break
+                end
+                j = j + 1
+            end
+            local word = text:sub(i, j - 1)
+            -- keep real words, skip punctuation-only tokens like a lone dash
+            if word:find("[%w\128-\255]") then words[#words + 1] = word end
+            i = j
+        end
+    end
+    return table.concat(words, " ")
+end
+
+local function delete_note_markers()
+    if #note_marker_ids == 0 then return end
+    local proj = reaper.EnumProjects(-1, '') or 0
+    local tracked = {}
+    for _, id in ipairs(note_marker_ids) do tracked[id] = true end
+    local to_delete = {}
+    local total = reaper.CountProjectMarkers(proj) or 0
+    for i = 0, total - 1 do
+        local _, isrgn, pos, rgnend, name, idx = reaper.EnumProjectMarkers3(proj, i)
+        if idx and tracked[idx] and not isrgn then
+            to_delete[#to_delete + 1] = idx
+        end
+    end
+    for _, idx in ipairs(to_delete) do
+        reaper.DeleteProjectMarker(proj, idx, false)
+    end
+    note_marker_ids = {}
+    if reaper.UpdateArrange then reaper.UpdateArrange() end
+end
+
+local function create_note_markers()
+    local proj = reaper.EnumProjects(-1, '') or 0
+    local max_id = 0
+    local total = reaper.CountProjectMarkers(proj) or 0
+    for i = 0, total - 1 do
+        local _, isrgn, pos, rgnend, name, idx = reaper.EnumProjectMarkers3(proj, i)
+        if idx and idx > max_id then max_id = idx end
+    end
+    local next_id = math.max(MARKER_ID_BASE, max_id + 1)
+    local ids = {}
+    for _, note in ipairs(notes) do
+        local text = note.text or ""
+        local color
+        if note.done then
+            color = hex_to_marker_color(MARKER_DONE_COLOR)
+        elseif note.col then
+            color = hex_to_marker_color(note.col)
+        else
+            color = hex_to_marker_color(MARKER_DEFAULT_COLOR)
+        end
+        local i, n = 1, #text
+        while i <= n do
+            local len, sec = parse_tc_at(text, i)
+            if len then
+                local name = extract_words_after(text, i + len)
+                local pos = sec - get_time_offset()
+                local want = next_id
+                next_id = next_id + 1
+                local ret = reaper.AddProjectMarker2(
+                    proj, false, pos, 0, name, want, color, 0)
+                local id = (type(ret) == "number" and ret > 0) and ret or want
+                ids[#ids + 1] = id
+                i = i + len
+            else
+                i = i + 1
+            end
+        end
+    end
+    note_marker_ids = ids
+    if reaper.UpdateArrange then reaper.UpdateArrange() end
+end
+
+local function set_markers_enabled(on)
+    if on then
+        delete_note_markers()
+        create_note_markers()
+    else
+        delete_note_markers()
+    end
+    markers_on = on
+    save_marker_state()
+end
+
+-- Rebuild the note markers while the checkbox is on (note done state,
+-- colors or text may have changed).
+local function refresh_note_markers()
+    if not markers_on then return end
+    delete_note_markers()
+    create_note_markers()
+    save_marker_state()
 end
 
 -- ------------------------------------------------------------------
@@ -704,7 +865,7 @@ local function push_theme()
     push_col(reaper.ImGui_Col_ScrollbarGrab(), 0x454B54FF)
     push_col(reaper.ImGui_Col_ScrollbarGrabHovered(), 0x59616CFF)
     push_col(reaper.ImGui_Col_ScrollbarGrabActive(), 0x6B7480FF)
-    push_col(reaper.ImGui_Col_CheckMark(), COL_ADD_BUTTON)
+    push_col(reaper.ImGui_Col_CheckMark(), COL_CHECKMARK)
     push_col(reaper.ImGui_Col_Text(), 0xE9EAEDFF)
     push_col(reaper.ImGui_Col_TextDisabled(), 0x8B9099FF)
     push_col(reaper.ImGui_Col_TitleBg(), 0x26292EFF)
@@ -968,6 +1129,7 @@ local function draw_note_body(i, note)
     if changed then
         note.done = val
         SaveNotes()
+        refresh_note_markers()
     end
     do
         local x1, y1 = reaper.ImGui_GetItemRectMin(ctx)
@@ -1267,7 +1429,11 @@ local function draw_note_context_popup()
     if reaper.ImGui_BeginPopup(ctx, "note_ctx") then
         local i = ctx_note
         -- reaper.ImGui_TextDisabled(ctx, "Color (note + checkbox)")
-        draw_palette(note.col, function(hex) note.col = hex SaveNotes() end)
+        draw_palette(note.col, function(hex)
+            note.col = hex
+            SaveNotes()
+            refresh_note_markers()
+        end)
         -- reaper.ImGui_Separator(ctx)
 
         if i ~= edit_idx and reaper.ImGui_MenuItem(ctx, "Edit note") then
@@ -1277,6 +1443,7 @@ local function draw_note_context_popup()
         if reaper.ImGui_MenuItem(ctx, "Reset color") then
             note.col = nil
             SaveNotes()
+            refresh_note_markers()
             reaper.ImGui_CloseCurrentPopup(ctx)
         end
         reaper.ImGui_PushStyleColor(ctx, reaper.ImGui_Col_Text(), 0xE06C60FF)
@@ -1503,6 +1670,15 @@ local function loop()
         if reaper.ImGui_IsItemHovered(ctx) then
             reaper.ImGui_SetTooltip(ctx, "More actions")
         end
+        reaper.ImGui_SameLine(ctx, 0, 8)
+        local m_changed, m_val = reaper.ImGui_Checkbox(
+            ctx, "Markers##note_markers", markers_on)
+        if m_changed then set_markers_enabled(m_val) end
+        if reaper.ImGui_IsItemHovered(ctx) then
+            reaper.ImGui_SetTooltip(ctx,
+                "Create markers for all timecodes in the notes\n"
+                .. "Uncheck to delete note markers")
+        end
         if reaper.ImGui_BeginPopup(ctx, "notes_more") then
             if reaper.ImGui_MenuItem(ctx, "Delete all notes") then
                 delete_all_notes()
@@ -1664,4 +1840,5 @@ local function loop()
 end
 
 load_notes()
+load_marker_state()
 loop()
