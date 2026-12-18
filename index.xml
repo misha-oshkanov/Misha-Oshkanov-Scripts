@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="Misha-Oshkanov-Scripts" commit="a50f1cda636b0fba416927ce3c62bda7daba6907">
+<index version="1" name="Misha-Oshkanov-Scripts" commit="c283abbec9532ab58f8718a5856d6541bae7ed50">
   <category name="Effects">
     <reapack name="Dimmer Trim..jsfx" type="effect" desc="Dimmer Trim">
       <version name="1.0" author="Cockos" time="2024-09-04T10:06:52Z">
@@ -1347,6 +1347,10 @@ fixed Use Metric AB instead of JS setting save]]></changelog>
       <version name="1.0" author="Misha Oshkanov" time="2026-12-18T05:30:18Z">
         <changelog><![CDATA[initial release]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/a50f1cda636b0fba416927ce3c62bda7daba6907/ReaScripts/UI%20Utilities/misha%20-%20Notes.lua</source>
+      </version>
+      <version name="1.1" author="Misha Oshkanov" time="2026-12-18T15:49:01Z">
+        <changelog><![CDATA[initial release]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/c283abbec9532ab58f8718a5856d6541bae7ed50/ReaScripts/UI%20Utilities/misha%20-%20Notes.lua</source>
       </version>
     </reapack>
     <reapack name="misha - project work timer.lua" type="script" desc="Project Work Timer: Smart time tracker with tags, afk and focus detection and alarms">
