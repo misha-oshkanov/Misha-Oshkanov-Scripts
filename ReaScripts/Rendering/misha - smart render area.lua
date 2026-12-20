@@ -1,7 +1,9 @@
--- @description Smart Render (Razor to Time Selection if exists)
+-- @description Smart render area
 -- @author Misha Oshkanov
--- @version 1.0
+-- @version 1.1
 -- @about
+--  Smart Render (Razor to Time Selection if exists)
+--
 --    Add razor edit area and start script to render ()
 --    Render actin - Track: Render selected area of tracks to stereo post-fader stem tracks (and mute originals) - 41716
 

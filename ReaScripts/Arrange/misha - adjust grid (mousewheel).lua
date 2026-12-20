@@ -1,6 +1,6 @@
--- @description Change grid in arrange view with mousewheel
+-- @description Adjust grid (mousewheel)
 -- @author misha
--- @version 1.0
+-- @version 1.1
 -- @about Change grid in arrange view with mousewheel
   
   function main()

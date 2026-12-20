@@ -1,7 +1,9 @@
--- @description insert or open UI of FX plugin on selected tracks
+-- @description Insert FX - EQ
 -- @author Misha Oshkanov
--- @version 1.1
+-- @version 1.2
 -- @about
+--  insert or open UI of FX plugin on selected tracks
+--
 --  use to add and open desired fx on tracks
 --  1. If there is no fx on track, script will add new instance of fx
 --  2. If there is instance of fx on track, script will open the UI of last fx in chain

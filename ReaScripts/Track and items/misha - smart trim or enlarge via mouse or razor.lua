@@ -1,7 +1,9 @@
--- @description Smart trim or enlarge item via mouse or razor
+-- @description Smart trim or enlarge via mouse or razor
 -- @author Misha Oshkanov, AZ
--- @version 1.1
+-- @version 1.2
 -- @about
+--  Smart trim or enlarge item via mouse or razor
+--
 --  Use this script to trim item under mouse cursor. Depending on mouse position:
 --      if mouse cursor in the top half of the item, script will trim or enlarge start of the item
 --      if mouse cursor in the bottom half of the item, script will trim or enlarge end of the item

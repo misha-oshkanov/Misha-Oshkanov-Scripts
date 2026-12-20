@@ -1,7 +1,9 @@
--- @description Snap item edges to neares markers (without moving content)
+-- @description Snap item edges to nearest markers (without moving content)
 -- @author Misha Oshkanov
--- @version 1.2
+-- @version 1.3
 -- @about
+--  Snap item edges to nearest markers (without moving content)
+--
 --  Move item edges to nearest markers
 --  if item start is bigger than new item start, then move item start to left marker
 --  v1.2: fixed nil comparison when no prev/next marker; looped items (B_LOOPSRC==1)

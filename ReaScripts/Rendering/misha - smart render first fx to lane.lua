@@ -1,7 +1,9 @@
--- @description Render first FX to lane
+-- @description Smart render first FX to lane
 -- @author Misha Oshkanov
--- @version 1.3.2
+-- @version 1.3.3
 -- @about
+--  Render first FX to lane
+--
 --  Renders selected items (or razor edit areas) through FX to a new lane on the same track.
 --  Plugins listed in targetFXNames are rendered in chain order and bypassed after the render,
 --  so you can print several effects at once and keep them out of the way afterwards.
@@ -26,7 +28,7 @@
 
 -- Plugins to render and bypass afterwards (case-insensitive partial names; chain order is preserved).
 -- If none of these are found on a track, only FX #0 is rendered.
-local targetFXNames = { "Melodyne", "DynAssist", "Revoice", "Vovious", "kontakt", "Auto-Tune" }
+local targetFXNames = { "Melodyne", "DynAssist", "Revoice", "Vovious", "kontakt", "Auto-Tune", "VST3: SLIMZ TUNE X" }
 
 -- ADD_TAIL = false
 TAIL = 5000

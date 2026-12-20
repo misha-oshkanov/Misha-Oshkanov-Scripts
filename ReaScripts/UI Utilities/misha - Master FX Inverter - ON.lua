@@ -1,6 +1,6 @@
--- @description Master FX Inverter - OFF
+-- @description Master FX Inverter - ON
 -- @author Misha Oshkanov
--- @version 1.4
+-- @version 1.5
 -- @about
 --  Manages bypass states of effects in master fx chain
 --  use activate and deactivate toggle scripts to switch bypass states 

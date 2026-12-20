@@ -1,6 +1,6 @@
--- @description Adjust note lenght with mousewheel
+-- @description Change note length (mousewheel)
 -- @author misha
--- @version 1.0
+-- @version 1.1
 -- @about Adjust note lenght with mousewheel
   
 

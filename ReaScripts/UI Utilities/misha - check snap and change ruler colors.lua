@@ -1,7 +1,9 @@
--- @description Color ruler if snap is on
+-- @description Check snap and change ruler colors
 -- @author Misha Oshkanov
--- @version 1.3
+-- @version 1.4
 -- @about
+--  Color ruler if snap is on
+--
 --  Apply colors to ruler if snap is active
 
 function setColors()

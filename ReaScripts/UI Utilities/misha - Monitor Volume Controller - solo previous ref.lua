@@ -1,7 +1,9 @@
--- @description Monitor Volume Controller Shortcut - solo previous ref
+-- @description Monitor Volume Controller - solo previous ref
 -- @author Misha Oshkanov
--- @version 0.1
+-- @version 0.2
 -- @about
+--  Monitor Volume Controller Shortcut - solo previous ref
+--
 --  Action to solo of previous ref track
 
 

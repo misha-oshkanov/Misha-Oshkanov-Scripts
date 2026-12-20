@@ -1,7 +1,9 @@
--- @description Monitor Volume Controller Shortcut - toggle last ref solo
+-- @description Monitor Volume Controller - solo last ref
 -- @author Misha Oshkanov
--- @version 0.2
+-- @version 0.3
 -- @about
+--  Monitor Volume Controller Shortcut - toggle last ref solo
+--
 --  Action to solo of last ref track
 
 function print(msg) reaper.ShowConsoleMsg(tostring(msg) .. '\n') end

@@ -1,7 +1,9 @@
--- @description Insert or move =START and =END markers at edit cursor
+-- @description Insert or move START and END markers
 -- @author Misha Oshkanov
--- @version 1.0
+-- @version 1.1
 -- @about
+--  Insert or move =START and =END markers at edit cursor
+--
 --  # Insert or move =START and =END markers
 --
 --  One action to define the render range of a project with the special `=START` and `=END` markers

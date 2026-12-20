@@ -1,6 +1,6 @@
--- @description Nudge selected notes a bit with mousewheel
+-- @description Nudge selected notes a bit (mousewheel)
 -- @author misha
--- @version 1.0
+-- @version 1.1
 -- @about Nudge selected notes a bit with mousewheel
 
 function print(msg) reaper.ShowConsoleMsg(tostring(msg) .. '\n') end

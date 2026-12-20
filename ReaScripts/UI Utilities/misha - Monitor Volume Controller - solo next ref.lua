@@ -1,7 +1,9 @@
--- @description Monitor Volume Controller Shortcut - next ref solo
+-- @description Monitor Volume Controller - solo next ref
 -- @author Misha Oshkanov
--- @version 0.1
+-- @version 0.2
 -- @about
+--  Monitor Volume Controller Shortcut - next ref solo
+--
 --  Action to solo of nex ref track
 
 function print(msg) reaper.ShowConsoleMsg(tostring(msg) .. '\n') end

@@ -1,7 +1,9 @@
--- @description Asset Renderer - Create regions 'FUll'
+-- @description Asset Renderer - Create Regions - Full
 -- @author Misha Oshkanov
--- @version 1.0
+-- @version 1.1
 -- @about
+--  Asset Renderer - Create regions 'FUll'
+--
 --  1. Define a region track name and item name (RENDER by default). Region track is a track in the project that contains empty items with text/
 --  2. Use these empty items with text to specify where regions with item names will be created.
 --

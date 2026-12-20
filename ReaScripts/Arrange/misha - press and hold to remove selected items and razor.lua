@@ -1,7 +1,9 @@
--- @description press key to remove selected items and razor
+-- @description Press and hold to remove selected items and razor
 -- @author Misha Oshkanov
--- @version 1.7
+-- @version 1.8
 -- @about
+--  press key to remove selected items and razor
+--
 --    It deletes all selected items and razor when you press and hold script key button
 --    Ruler, peaks and item names change color if script is active
 --    you can swap right mouse buttom modifier when script is active

@@ -1,11 +1,9 @@
--- @description Monitor Volume Controller Shortcut - Channel Listen Mid
+-- @description Monitor Volume Controller Shortcut - Channel Listen Stereo
 -- @author Misha Oshkanov
--- @version 0.1
+-- @version 0.2
 -- @about
---  Toggles Channel Listen to "Mid" (Channel Solo slider of the Monitor Volume
---  Controller plugin). Pressing the shortcut while Mid is already active resets
---  Channel Listen back to Stereo, same behaviour as clicking the active mode in
---  the Monitor Controller panel.
+--  Sets Channel Listen to "Stereo" (Channel Solo slider of the Monitor Volume
+--  Controller plugin).
 -- @changelog
 --  initial version
 

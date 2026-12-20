@@ -1,7 +1,9 @@
--- @description Item counter panel for selected track
+-- @description Item counter panel for selected tracks
 -- @author Misha Oshkanov
--- @version 1.7
+-- @version 1.8
 -- @about
+--  Item counter panel for selected track
+--
 --  Small Ui panel with digits. Shows amount of items on first selected track(first number)
 --  and number of items on other selected track and their child tracks(second number)
 --  Blue dot os send indicator.

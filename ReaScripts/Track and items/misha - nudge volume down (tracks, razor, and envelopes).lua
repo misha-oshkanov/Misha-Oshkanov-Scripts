@@ -1,8 +1,8 @@
--- @description Smart nudge volume up. Works on tracks and automation items via selecting, items and envelopes via razor or selecting
+-- @description Nudge volume down (tracks, razor, and envelopes)
 -- @author Misha Oshkanov
--- @version 1.3.1
+-- @version 1.3.2
 -- @about
---  Smart nudge volume down.
+--  Smart nudge volume down. Works on tracks and automation items via selecting, items and envelopes via razor or selecting
 --  Via selection:
 --    1. track volume (track volume changes are in priority)
 --    2. envelope items
@@ -288,3 +288,4 @@ if count_tracks > 0 then
        end
     end
 end
+reaper.UpdateArrange()

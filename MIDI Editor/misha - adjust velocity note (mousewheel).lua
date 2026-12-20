@@ -1,6 +1,6 @@
--- @description Adjust midi notes of selected notes with mousewheel
+-- @description Adjust velocity note (mousewheel)
 -- @author mpl, misha
--- @version 1.0
+-- @version 1.1
 -- @about Adjust midi notes of selected notes with mousewheel
 
 

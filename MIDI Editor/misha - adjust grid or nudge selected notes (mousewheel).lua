@@ -1,6 +1,6 @@
--- @description Change grid in midi view with mousewheel or change notes pitch if selected
+-- @description Adjust grid or nudge selected notes (mousewheel)
 -- @author misha
--- @version 1.0
+-- @version 1.1
 -- @about Change grid in midi view with mousewheel or change notes pitch if selected
 
 function print(msg) reaper.ShowConsoleMsg(tostring(msg) .. '\n') end

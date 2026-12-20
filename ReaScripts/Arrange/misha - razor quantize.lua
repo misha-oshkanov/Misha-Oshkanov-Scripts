@@ -1,6 +1,6 @@
--- @description quantize audio transient to nearest grid in razor area
+-- @description Razor quantize
 -- @author misha
--- @version 1.1
+-- @version 1.2
 -- @about quantize audio transient to nearest grid in razor area
 -- @changelog
 --   # fix track group offset

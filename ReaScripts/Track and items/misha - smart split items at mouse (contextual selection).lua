@@ -1,7 +1,9 @@
--- @description Split item at mouse cursor - select left (top) or right (bottom) part
+-- @description Smart split items at mouse (contextual selection)
 -- @author Based on AZ Fade Tool & amagalma split logic
--- @version 1.0
+-- @version 1.1
 -- @about
+--  Split item at mouse cursor - select left (top) or right (bottom) part
+--
 --   Splits item under mouse cursor and selects:
 --   - Left part if mouse is in top half of item
 --   - Right part if mouse is in bottom half of item

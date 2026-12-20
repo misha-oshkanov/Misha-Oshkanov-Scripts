@@ -1,7 +1,10 @@
--- @description Split notes at mouse cursor in selected takes (no snap)
+-- @description Split notes at mouse (MIDI) - no snap
 -- @author misha
--- @version 1.0
--- @about Split notes at mouse cursor in selected takes
+-- @version 1.1
+-- @about
+--  Split notes at mouse cursor in selected takes (no snap)
+--
+--  Split notes at mouse cursor in selected takes
 
 ---------------------------------------------------------------------------
 function print(msg) reaper.ShowConsoleMsg(tostring(msg) .. '\n') end

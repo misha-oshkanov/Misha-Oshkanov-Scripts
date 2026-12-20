@@ -1,7 +1,9 @@
--- @description Show master peak lufs readouts in arrange view
+-- @description Show master peak LUFS readouts in arrange view
 -- @author Misha Oshkanov
--- @version 1.5
+-- @version 1.6
 -- @about
+--  Show master peak lufs readouts in arrange view
+--
 --  Shows little text readout for master lufs and peak meters
 --  Right click toggle to selected track meter readouts. Track mode adds rectangle around the text
 
@@ -15,7 +17,7 @@ only_master = true
 font_size = 24
 
 offset_x = 54
-offset_y = 55 
+offset_y = 55
 
 window_w = 150
 h = 10
@@ -62,7 +64,7 @@ window_flags =  reaper.ImGui_WindowFlags_NoScrollbar() +
                 reaper.ImGui_WindowFlags_NoDocking()  +
                 reaper.ImGui_WindowFlags_NoResize()  +
                 reaper.ImGui_WindowFlags_NoBackground()
-                
+
 -- Initializing variables
 last_time = reaper.time_precise() --for general update
 ch1_last_peak_time = reaper.time_precise() --for peak hold
@@ -98,12 +100,12 @@ function get_bounds(hwnd)
     r, b = reaper.ImGui_PointConvertNative(ctx, r, b, false)
     return l,t,r,b
 end
-  
+
 
 function rgba(r, g, b, a)
     b = b/255
-    g = g/255 
-    r = r/255 
+    g = g/255
+    r = r/255
     local b = math.floor(b * 255) * 256
     local g = math.floor(g * 255) * 256 * 256
     local r = math.floor(r * 255) * 256 * 256 * 256
@@ -117,14 +119,14 @@ function col(col,a)
     return result
 end
 
-function VAL2DB(val) 
-    if val ~= nil then 
-        if val > 0.0000000298023223876953125 then 
-            return 20 * math.log(val, 10)         
+function VAL2DB(val)
+    if val ~= nil then
+        if val > 0.0000000298023223876953125 then
+            return 20 * math.log(val, 10)
         else
             return -150.0
         end
-    end 
+    end
  return
 end
 
@@ -170,34 +172,34 @@ function frame()
 
     ch1_peak_dB = VAL2DB(ch1)
     ch2_peak_dB = VAL2DB(ch2)
-    
+
     hold1 = (reaper.Track_GetPeakHoldDB( master, 0, false ))
     hold2 = (reaper.Track_GetPeakHoldDB( master, 1, false ))
 
     ch1_current_time = reaper.time_precise()
-    if ch1_peak_dB > ch1_max_peak or ch1_current_time - ch1_last_peak_time >= peak_hold_duration then 
+    if ch1_peak_dB > ch1_max_peak or ch1_current_time - ch1_last_peak_time >= peak_hold_duration then
         ch1_max_peak = ch1_peak_dB
         ch1_last_peak_time = ch1_current_time
     end
 
     ch2_current_time = reaper.time_precise()
-    if ch2_peak_dB > ch2_max_peak or ch2_current_time - ch2_last_peak_time >= peak_hold_duration then 
+    if ch2_peak_dB > ch2_max_peak or ch2_current_time - ch2_last_peak_time >= peak_hold_duration then
         ch2_max_peak = ch2_peak_dB
         ch2_last_peak_time = ch2_current_time
     end
-  
+
     current_peak = math.max(ch1_max_peak, ch2_max_peak)
     current_lufs = math.max(VAL2DB(lch1), VAL2DB(lch2))
 
-    if current_peak>-50 then 
+    if current_peak>-50 then
         text1 = tostring(trunc(current_peak,1))
         lufs = trunc(current_lufs,1)
     else text1 = '' lufs = ''
-    end 
-        
-    reaper.ImGui_PushStyleVar( ctx,    reaper.ImGui_StyleVar_SeparatorTextPadding(), 0.1,0.1 ) 
-    reaper.ImGui_PushStyleVar( ctx,    reaper.ImGui_StyleVar_SeparatorTextAlign(), 1, 0.5) 
-    reaper.ImGui_PushStyleVar( ctx,    reaper.ImGui_StyleVar_SeparatorTextBorderSize(), 0) 
+    end
+
+    reaper.ImGui_PushStyleVar( ctx,    reaper.ImGui_StyleVar_SeparatorTextPadding(), 0.1,0.1 )
+    reaper.ImGui_PushStyleVar( ctx,    reaper.ImGui_StyleVar_SeparatorTextAlign(), 1, 0.5)
+    reaper.ImGui_PushStyleVar( ctx,    reaper.ImGui_StyleVar_SeparatorTextBorderSize(), 0)
 
     if current_lufs < -9 then
         lufs_color =  rgba(lufs_col_1[1],lufs_col_1[2],lufs_col_1[3],lufs_col_1[4])
@@ -209,46 +211,46 @@ function frame()
     reaper.ImGui_PushStyleColor(ctx, reaper.ImGui_Col_Text(), lufs_color)
 
     reaper.ImGui_SeparatorText( ctx, lufs )
-    if track_mode then 
-        if track then 
-            draw_color_fill(rgba(230, 170, 145, 0.5)) 
-        else 
+    if track_mode then
+        if track then
+            draw_color_fill(rgba(230, 170, 145, 0.5))
+        else
             draw_color_fill(rgba(200, 200, 200, 0.5))
         end
     end
 
 
     clicked = reaper.ImGui_IsItemClicked(ctx, reaper.ImGui_ButtonFlags_MouseButtonLeft())
-    if clicked then 
+    if clicked then
         track_mode = not track_mode
     end
 
     reaper.ImGui_PopStyleColor(ctx,1)
 
     peak_color = rgba(140,140,140,1)
-    
-    if current_peak<-30 then 
+
+    if current_peak<-30 then
         peak_color = rgba(114,178,255,0.7)
-    elseif current_peak<-18 then 
+    elseif current_peak<-18 then
         peak_color = rgba(90,219,149,0.7)
-    elseif current_peak<-6 then 
+    elseif current_peak<-6 then
         peak_color = rgba(220,218,217,1)
-    elseif current_peak<-3 then 
+    elseif current_peak<-3 then
         peak_color = rgba(232,204,132,0.8)
-    elseif current_peak<-0 then 
+    elseif current_peak<-0 then
         peak_color = rgba(219,172,90,1)
-    elseif current_peak>-0 then 
+    elseif current_peak>-0 then
         peak_color = rgba(209,105,105,1)
     end
 
-    
+
     reaper.ImGui_PushStyleColor(ctx, reaper.ImGui_Col_Text(), peak_color)
 
     reaper.ImGui_SeparatorText(ctx, text1)
-    if track_mode then 
-        if track then 
-            draw_color_fill(rgba(230, 170, 145, 0.5)) 
-        else 
+    if track_mode then
+        if track then
+            draw_color_fill(rgba(230, 170, 145, 0.5))
+        else
             draw_color_fill(rgba(200, 200, 200, 0.5))
         end
     end
@@ -263,32 +265,32 @@ function loop()
     reaper.ImGui_PushStyleColor(ctx,  reaper.ImGui_Col_TitleBg(),           rgba(28, 29, 30, 1))
     reaper.ImGui_PushStyleColor(ctx,  reaper.ImGui_Col_TitleBgActive(),     rgba(52, 66, 54, 1))
 
-    reaper.ImGui_PushStyleVar(ctx,    reaper.ImGui_StyleVar_WindowPadding(), 3,4) 
-    reaper.ImGui_PushStyleVar(ctx,    reaper.ImGui_StyleVar_ItemSpacing(),   0,0) 
-    reaper.ImGui_PushStyleVar(ctx,    reaper.ImGui_StyleVar_WindowMinSize(), 2,14) 
+    reaper.ImGui_PushStyleVar(ctx,    reaper.ImGui_StyleVar_WindowPadding(), 3,4)
+    reaper.ImGui_PushStyleVar(ctx,    reaper.ImGui_StyleVar_ItemSpacing(),   0,0)
+    reaper.ImGui_PushStyleVar(ctx,    reaper.ImGui_StyleVar_WindowMinSize(), 2,14)
 
     -- retval, left, top, right, bottom = reaper.JS_Window_GetClientRect( mainHWND )
     -- retval, ar_left, ar_top, ar_right, ar_bottom = reaper.JS_Window_GetClientRect(windowHWND)
     dpi = reaper.ImGui_GetWindowDpiScale(ctx)
-    
+
     reaper.ImGui_SetNextWindowSize(ctx, 70, 70,  reaper.ImGui_Cond_Always())
-    
+
     mainHWND = reaper.GetMainHwnd()
     windowHWND = reaper.JS_Window_FindChildByID(mainHWND, 1000)
     left, top, right, bottom = get_bounds(windowHWND)
     -- left, top, right, bottom= reaper.JS_Window_GetViewportFromRect(0, 0, 0, 0, false )
 
-    if not floating_window then 
+    if not floating_window then
             reaper.ImGui_SetNextWindowPos(ctx, right-offset_x, bottom-offset_y, condIn, 0.5, 0.5)
 
-        -- if is_windows then 
+        -- if is_windows then
         --     scale = reaper.ImGui_GetWindowDpiScale(ctx)
         --     reaper.ImGui_SetNextWindowPos(ctx, (ar_right-offset_x)*(1/scale), (ar_bottom-offset_y)*(1/scale), condIn, 0.5, 0.5)
-        -- else 
+        -- else
         --     reaper.ImGui_SetNextWindowPos(ctx, ar_right-offset_x, ar_bottom-offset_y, condIn, 0.5, 0.5)
         -- end
     end
-    
+
     local visible, open = reaper.ImGui_Begin(ctx, 'Meter', true, window_flags)
     if visible then
       frame()
@@ -298,7 +300,7 @@ function loop()
     reaper.ImGui_PopStyleColor(ctx,3)
     reaper.ImGui_PopStyleVar(ctx, 3)
     reaper.ImGui_PopFont(ctx)
-    
+
     if open then
       reaper.defer(loop)
     end

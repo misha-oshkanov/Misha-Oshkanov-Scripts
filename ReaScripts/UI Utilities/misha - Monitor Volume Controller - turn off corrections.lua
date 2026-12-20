@@ -1,7 +1,9 @@
--- @description Monitor Volume Controller Shortcut - turn off corrections
+-- @description Monitor Volume Controller - turn off corrections
 -- @author Misha Oshkanov
--- @version 0.1
+-- @version 0.2
 -- @about
+--  Monitor Volume Controller Shortcut - turn off corrections
+--
 --  bypass all active corrections in Corrections container made by Monitor Controller script
 
 function print(...)

@@ -1,7 +1,9 @@
--- @description Write stored latch automation value to current region
+-- @description Write latch automation value to current region
 -- @author Misha Oshkanov
--- @version 1.0
+-- @version 1.1
 -- @about
+--  Write stored latch automation value to current region
+--
 --    Use latch preview mode to store latch value and 
 --    when use this script to write this stored latch automation value to current region
 

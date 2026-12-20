@@ -1,7 +1,9 @@
--- @description Set render fades using marker positions
+-- @description Add render fades from markers
 -- @author Misha Oshkanov
--- @version 1.0
+-- @version 1.1
 -- @about
+--  Set render fades using marker positions
+--
 --  Automatically configures render fade-in and fade-out durations based on marker positions.
 --  Based on distance between markers (for example betwee marker named "FI" and "=START" for fade in)
 --  "=START" for render start, and "=END" for render end.
