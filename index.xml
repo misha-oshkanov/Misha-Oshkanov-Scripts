@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="Misha-Oshkanov-Scripts" commit="dadefd0ba2f9c6f65aac2706ab9ee1659f740ec3">
+<index version="1" name="Misha-Oshkanov-Scripts" commit="4f2c4adfc64017773bbe13c3405028459bae7cf4">
   <category name="Effects">
     <reapack name="Dimmer Trim..jsfx" type="effect" desc="Dimmer Trim">
       <version name="1.0" author="Cockos" time="2024-09-04T10:06:52Z">
@@ -55,7 +55,7 @@
     </reapack>
   </category>
   <category name="MIDI Editor">
-    <reapack name="misha - adjust grid or nudge selected notes (mousewheel).lua" type="script" desc="Change grid in midi view with mousewheel or change notes pitch if selected">
+    <reapack name="misha - adjust grid or nudge selected notes (mousewheel).lua" type="script" desc="Adjust grid or nudge selected notes (mousewheel)">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
@@ -68,8 +68,11 @@
       <version name="1.0" author="misha" time="2026-01-13T14:24:22Z">
         <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/8c72f26b43183c6371052e6bd685daf760d7dde2/MIDI%20Editor/misha%20-%20adjust%20grid%20or%20nudge%20selected%20notes%20(mousewheel).lua</source>
       </version>
+      <version name="1.1" author="misha" time="2026-12-20T07:15:00Z">
+        <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/MIDI%20Editor/misha%20-%20adjust%20grid%20or%20nudge%20selected%20notes%20(mousewheel).lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - adjust velocity note (mousewheel).lua" type="script" desc="Adjust midi notes of selected notes with mousewheel">
+    <reapack name="misha - adjust velocity note (mousewheel).lua" type="script" desc="Adjust velocity note (mousewheel)">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
@@ -82,8 +85,11 @@
       <version name="1.0" author="mpl, misha" time="2026-01-13T14:24:22Z">
         <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/8c72f26b43183c6371052e6bd685daf760d7dde2/MIDI%20Editor/misha%20-%20adjust%20velocity%20note%20(mousewheel).lua</source>
       </version>
+      <version name="1.1" author="mpl, misha" time="2026-12-20T07:15:00Z">
+        <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/MIDI%20Editor/misha%20-%20adjust%20velocity%20note%20(mousewheel).lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - change note length (mousewheel).lua" type="script" desc="Adjust note lenght with mousewheel">
+    <reapack name="misha - change note length (mousewheel).lua" type="script" desc="Change note length (mousewheel)">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
@@ -96,8 +102,11 @@
       <version name="1.0" author="misha" time="2026-01-13T14:24:22Z">
         <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/8c72f26b43183c6371052e6bd685daf760d7dde2/MIDI%20Editor/misha%20-%20change%20note%20length%20(mousewheel).lua</source>
       </version>
+      <version name="1.1" author="misha" time="2026-12-20T07:15:00Z">
+        <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/MIDI%20Editor/misha%20-%20change%20note%20length%20(mousewheel).lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - change note length by grid (mousewheel).lua" type="script" desc="Adjust note lenght by grid with mousewheel">
+    <reapack name="misha - change note length by grid (mousewheel).lua" type="script" desc="Change note length by grid (mousewheel)">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
@@ -110,8 +119,11 @@
       <version name="1.0" author="misha" time="2026-01-13T14:24:22Z">
         <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/8c72f26b43183c6371052e6bd685daf760d7dde2/MIDI%20Editor/misha%20-%20change%20note%20length%20by%20grid%20(mousewheel).lua</source>
       </version>
+      <version name="1.1" author="misha" time="2026-12-20T07:15:00Z">
+        <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/MIDI%20Editor/misha%20-%20change%20note%20length%20by%20grid%20(mousewheel).lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - nudge selected notes a bit (mousewheel).lua" type="script" desc="Nudge selected notes a bit with mousewheel">
+    <reapack name="misha - nudge selected notes a bit (mousewheel).lua" type="script" desc="Nudge selected notes a bit (mousewheel)">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
@@ -123,6 +135,9 @@
       </metadata>
       <version name="1.0" author="misha" time="2026-01-13T14:24:22Z">
         <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/8c72f26b43183c6371052e6bd685daf760d7dde2/MIDI%20Editor/misha%20-%20nudge%20selected%20notes%20a%20bit%20(mousewheel).lua</source>
+      </version>
+      <version name="1.1" author="misha" time="2026-12-20T07:15:00Z">
+        <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/MIDI%20Editor/misha%20-%20nudge%20selected%20notes%20a%20bit%20(mousewheel).lua</source>
       </version>
     </reapack>
     <reapack name="misha - select all midi items in project at edit cursor.lua" type="script" desc="Select all midi items in project at edit cursor">
@@ -139,12 +154,13 @@
         <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/8c72f26b43183c6371052e6bd685daf760d7dde2/MIDI%20Editor/misha%20-%20select%20all%20midi%20items%20in%20project%20at%20edit%20cursor.lua</source>
       </version>
     </reapack>
-    <reapack name="misha - split notes at mouse (MIDI) - no snap.lua" type="script" desc="Split notes at mouse cursor in selected takes (no snap)">
+    <reapack name="misha - split notes at mouse (MIDI) - no snap.lua" type="script" desc="Split notes at mouse (MIDI) - no snap">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Split notes at mouse cursor in selected takes (no snap)\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Split notes at mouse cursor in selected takes\par}
 }
 ]]></description>
@@ -152,8 +168,11 @@
       <version name="1.0" author="misha" time="2026-01-13T14:24:22Z">
         <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/8c72f26b43183c6371052e6bd685daf760d7dde2/MIDI%20Editor/misha%20-%20split%20notes%20at%20mouse%20(MIDI)%20-%20no%20snap.lua</source>
       </version>
+      <version name="1.1" author="misha" time="2026-12-20T07:15:00Z">
+        <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/MIDI%20Editor/misha%20-%20split%20notes%20at%20mouse%20(MIDI)%20-%20no%20snap.lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - split notes at mouse (MIDI).lua" type="script" desc="Split notes at mouse cursor in selected takes">
+    <reapack name="misha - split notes at mouse (MIDI).lua" type="script" desc="Split notes at mouse (MIDI)">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
@@ -165,6 +184,9 @@
       </metadata>
       <version name="1.0" author="misha" time="2026-01-13T14:24:22Z">
         <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/8c72f26b43183c6371052e6bd685daf760d7dde2/MIDI%20Editor/misha%20-%20split%20notes%20at%20mouse%20(MIDI).lua</source>
+      </version>
+      <version name="1.1" author="misha" time="2026-12-20T07:15:00Z">
+        <source main="midi_editor">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/MIDI%20Editor/misha%20-%20split%20notes%20at%20mouse%20(MIDI).lua</source>
       </version>
     </reapack>
     <reapack name="misha - zoom vertically or transpose selected notes.lua" type="script" desc="Zoom vertically or transpose selected notes with mousewheel">
@@ -231,12 +253,13 @@
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/61fce92bbe1ed6e5e4ccc6fbdde1304c235b217f/ReaScripts/misha%20-%20Track%20selection%20follows%20item%20selection%20(Lokasenna%20mod).lua</source>
       </version>
     </reapack>
-    <reapack name="misha - write latch automation value to current region.lua" type="script" desc="Write stored latch automation value to current region">
+    <reapack name="misha - write latch automation value to current region.lua" type="script" desc="Write latch automation value to current region">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Write stored latch automation value to current region\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Use latch preview mode to store latch value and when use this script to write this stored latch automation value to current region\par}
 }
 ]]></description>
@@ -244,10 +267,13 @@
       <version name="1.0" author="Misha Oshkanov" time="2026-06-17T10:27:19Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/486f61c49f8bbc13309badb081a3a021347a55a7/ReaScripts/misha%20-%20write%20latch%20automation%20value%20to%20current%20region.lua</source>
       </version>
+      <version name="1.1" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/misha%20-%20write%20latch%20automation%20value%20to%20current%20region.lua</source>
+      </version>
     </reapack>
   </category>
   <category name="ReaScripts/Arrange">
-    <reapack name="misha - adjust grid (mousewheel).lua" type="script" desc="Change grid in arrange view with mousewheel">
+    <reapack name="misha - adjust grid (mousewheel).lua" type="script" desc="Adjust grid (mousewheel)">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
@@ -259,6 +285,9 @@
       </metadata>
       <version name="1.0" author="misha" time="2026-01-12T19:37:43Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/37f8e67590c39844a25579a488c432d3fe9ac025/ReaScripts/Arrange/misha%20-%20adjust%20grid%20(mousewheel).lua</source>
+      </version>
+      <version name="1.1" author="misha" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Arrange/misha%20-%20adjust%20grid%20(mousewheel).lua</source>
       </version>
     </reapack>
     <reapack name="misha - cycle folder state or lane state.lua" type="script" desc="cycle folder state or lane state">
@@ -275,12 +304,13 @@
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/53c878c6d377d864a18e6675470f04728a4a199c/ReaScripts/Arrange/misha%20-%20cycle%20folder%20state%20or%20lane%20state.lua</source>
       </version>
     </reapack>
-    <reapack name="misha - insert or move START and END markers.lua" type="script" desc="Insert or move =START and =END markers at edit cursor">
+    <reapack name="misha - insert or move START and END markers.lua" type="script" desc="Insert or move START and END markers">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Insert or move =START and =END markers at edit cursor\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 Insert or move =START and =END markers\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 One action to define the render range of a project with the special {\f1 =START} and {\f1 =END} markers that the other render range scripts rely on. Every run places the markers around the edit cursor:\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab No {\f1 =START} and no {\f1 =END} -> insert {\f1 =START} at edit cursor\par}
@@ -297,13 +327,18 @@
         <changelog><![CDATA[initial version]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/dadefd0ba2f9c6f65aac2706ab9ee1659f740ec3/ReaScripts/Arrange/misha%20-%20insert%20or%20move%20START%20and%20END%20markers.lua</source>
       </version>
+      <version name="1.1" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <changelog><![CDATA[initial version]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Arrange/misha%20-%20insert%20or%20move%20START%20and%20END%20markers.lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - press and hold to remove selected items and razor.lua" type="script" desc="press key to remove selected items and razor">
+    <reapack name="misha - press and hold to remove selected items and razor.lua" type="script" desc="Press and hold to remove selected items and razor">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 press key to remove selected items and razor\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 It deletes all selected items and razor when you press and hold script key button Ruler, peaks and item names change color if script is active you can swap right mouse buttom modifier when script is active\par}
 }
 ]]></description>
@@ -338,8 +373,13 @@
 # removed spare color variable]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/b6df32122125624932b5f0d9d7f3539ca11eaadd/ReaScripts/Arrange/misha%20-%20press%20and%20hold%20to%20remove%20selected%20items%20and%20razor.lua</source>
       </version>
+      <version name="1.8" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <changelog><![CDATA[# boolean to disable color change added
+# removed spare color variable]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Arrange/misha%20-%20press%20and%20hold%20to%20remove%20selected%20items%20and%20razor.lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - razor quantize.lua" type="script" desc="quantize audio transient to nearest grid in razor area">
+    <reapack name="misha - razor quantize.lua" type="script" desc="Razor quantize">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
@@ -355,6 +395,10 @@
       <version name="1.1" author="misha" time="2026-02-15T09:32:45Z">
         <changelog><![CDATA[# fix track group offset]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/b6ddc8b8c852053483ef342000ce4ca652304588/ReaScripts/Arrange/misha%20-%20razor%20quantize.lua</source>
+      </version>
+      <version name="1.2" author="misha" time="2026-12-20T07:15:00Z">
+        <changelog><![CDATA[# fix track group offset]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Arrange/misha%20-%20razor%20quantize.lua</source>
       </version>
     </reapack>
     <reapack name="misha - set project start to =START marker.lua" type="script" desc="Set project start to =START marker">
@@ -458,42 +502,50 @@
     </reapack>
   </category>
   <category name="ReaScripts/Rendering">
-    <reapack name="misha - Asset Renderer - Create Regions - Full.lua" type="script" desc="Asset Renderer - Create regions 'FUll'">
+    <reapack name="misha - Asset Renderer - Create Regions - Full.lua" type="script" desc="Asset Renderer - Create Regions - Full">
       <metadata>
-        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 Courier;}}
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Asset Renderer - Create regions 'FUll'\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab Define a region track name and item name (RENDER by default). Region track is a track in the project that contains empty items with text/\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab Use these empty items with text to specify where regions with item names will be created.\sa180\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Script wii delete all regions in the project with names listed in regions to remove table before creating new regions Use this script as template for your own preferences\par}
-{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab \u1054?\u1087?\u1088?\u1077?\u1076?\u1077?\u1083?\u1080?\u1090?\u1077? \u1085?\u1072?\u1079?\u1074?\u1072?\u1085?\u1080?\u1077? \u1090?\u1088?\u1077?\u1082?\u1072? \u1074? \u1087?\u1088?\u1086?\u1077?\u1082?\u1090?\u1077? (\u1087?\u1086? \u1091?\u1084?\u1086?\u1083?\u1095?\u1072?\u1085?\u1080?\u1102? RENDER), \u1082?\u1086?\u1090?\u1086?\u1088?\u1099?\u1081? \u1073?\u1091?\u1076?\u1077?\u1090? \u1080?\u1089?\u1087?\u1086?\u1083?\u1100?\u1079?\u1086?\u1074?\u1072?\u1090?\u1100?\u1089?\u1103? \u1076?\u1083?\u1103? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1086?\u1074?. \u1053?\u1072? \u1101?\u1090?\u1086?\u1084? \u1090?\u1088?\u1077?\u1082?\u1077? \u1076?\u1086?\u1083?\u1078?\u1085?\u1099? \u1073?\u1099?\u1090?\u1100? \u1087?\u1091?\u1089?\u1090?\u1099?\u1077? \u1072?\u1081?\u1090?\u1077?\u1084?\u1099? \u1089? \u1090?\u1077?\u1082?\u1089?\u1090?\u1086?\u1084?\par}
-{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab \u1058?\u1077?\u1082?\u1089?\u1090? \u1074? \u1087?\u1091?\u1089?\u1090?\u1099?\u1093? \u1072?\u1081?\u1090?\u1077?\u1084?\u1072?\u1093? \u1073?\u1091?\u1076?\u1077?\u1090? \u1086?\u1087?\u1088?\u1077?\u1076?\u1077?\u1083?\u1103?\u1090?\u1100? \u1085?\u1072?\u1079?\u1074?\u1072?\u1085?\u1080?\u1077? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1072?, \u1075?\u1088?\u1072?\u1085?\u1080?\u1094?\u1099? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1072? \u1073?\u1091?\u1076?\u1091?\u1090? \u1089?\u1086?\u1086?\u1090?\u1074?\u1077?\u1090?\u1089?\u1090?\u1074?\u1086?\u1074?\u1072?\u1090?\u1100? \u1075?\u1088?\u1072?\u1085?\u1080?\u1094?\u1072?\u1084? \u1072?\u1081?\u1090?\u1077?\u1084?\u1072?\sa180\par}
-{\pard \ql \f0 \sa180 \li0 \fi0 \u1057?\u1082?\u1088?\u1080?\u1087?\u1090? \u1091?\u1076?\u1072?\u1083?\u1080?\u1090? \u1074?\u1089?\u1077? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1099?, \u1082?\u1086?\u1090?\u1086?\u1088?\u1099?\u1077? \u1091?\u1082?\u1072?\u1079?\u1072?\u1085?\u1099? \u1074? \u1089?\u1087?\u1080?\u1089?\u1082?\u1077? regions to remove \u1087?\u1077?\u1088?\u1077?\u1076? \u1089?\u1086?\u1079?\u1076?\u1072?\u1085?\u1080?\u1077?\u1084? \u1085?\u1086?\u1074?\u1099?\u1093? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1086?\u1074? \u1048?\u1089?\u1087?\u1086?\u1083?\u1100?\u1079?\u1091?\u1081?\u1090?\u1077? \u1101?\u1090?\u1086?\u1090? \u1089?\u1082?\u1088?\u1080?\u1087?\u1090? \u1082?\u1072?\u1082? \u1090?\u1077?\u1084?\u1087?\u1083?\u1077?\u1081?\u1090? \u1076?\u1083?\u1103? \u1089?\u1086?\u1079?\u1076?\u1072?\u1085?\u1080?\u1103? \u1089?\u1074?\u1086?\u1080?\u1093? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1086?\u1074?, \u1080?\u1079?\u1084?\u1077?\u1085?\u1080?\u1090?\u1077? item name \u1080? regions to remove\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab \u1054 ?\u1087 ?\u1088 ?\u1077 ?\u1076 ?\u1077 ?\u1083 ?\u1080 ?\u1090 ?\u1077 ? \u1085 ?\u1072 ?\u1079 ?\u1074 ?\u1072 ?\u1085 ?\u1080 ?\u1077 ? \u1090 ?\u1088 ?\u1077 ?\u1082 ?\u1072 ? \u1074 ? \u1087 ?\u1088 ?\u1086 ?\u1077 ?\u1082 ?\u1090 ?\u1077 ? (\u1087 ?\u1086 ? \u1091 ?\u1084 ?\u1086 ?\u1083 ?\u1095 ?\u1072 ?\u1085 ?\u1080 ?\u1102 ? RENDER), \u1082 ?\u1086 ?\u1090 ?\u1086 ?\u1088 ?\u1099 ?\u1081 ? \u1073 ?\u1091 ?\u1076 ?\u1077 ?\u1090 ? \u1080 ?\u1089 ?\u1087 ?\u1086 ?\u1083 ?\u1100 ?\u1079 ?\u1086 ?\u1074 ?\u1072 ?\u1090 ?\u1100 ?\u1089 ?\u1103 ? \u1076 ?\u1083 ?\u1103 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1086 ?\u1074 ?. \u1053 ?\u1072 ? \u1101 ?\u1090 ?\u1086 ?\u1084 ? \u1090 ?\u1088 ?\u1077 ?\u1082 ?\u1077 ? \u1076 ?\u1086 ?\u1083 ?\u1078 ?\u1085 ?\u1099 ? \u1073 ?\u1099 ?\u1090 ?\u1100 ? \u1087 ?\u1091 ?\u1089 ?\u1090 ?\u1099 ?\u1077 ? \u1072 ?\u1081 ?\u1090 ?\u1077 ?\u1084 ?\u1099 ? \u1089 ? \u1090 ?\u1077 ?\u1082 ?\u1089 ?\u1090 ?\u1086 ?\u1084 ?\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab \u1058 ?\u1077 ?\u1082 ?\u1089 ?\u1090 ? \u1074 ? \u1087 ?\u1091 ?\u1089 ?\u1090 ?\u1099 ?\u1093 ? \u1072 ?\u1081 ?\u1090 ?\u1077 ?\u1084 ?\u1072 ?\u1093 ? \u1073 ?\u1091 ?\u1076 ?\u1077 ?\u1090 ? \u1086 ?\u1087 ?\u1088 ?\u1077 ?\u1076 ?\u1077 ?\u1083 ?\u1103 ?\u1090 ?\u1100 ? \u1085 ?\u1072 ?\u1079 ?\u1074 ?\u1072 ?\u1085 ?\u1080 ?\u1077 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1072 ?, \u1075 ?\u1088 ?\u1072 ?\u1085 ?\u1080 ?\u1094 ?\u1099 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1072 ? \u1073 ?\u1091 ?\u1076 ?\u1091 ?\u1090 ? \u1089 ?\u1086 ?\u1086 ?\u1090 ?\u1074 ?\u1077 ?\u1090 ?\u1089 ?\u1090 ?\u1074 ?\u1086 ?\u1074 ?\u1072 ?\u1090 ?\u1100 ? \u1075 ?\u1088 ?\u1072 ?\u1085 ?\u1080 ?\u1094 ?\u1072 ?\u1084 ? \u1072 ?\u1081 ?\u1090 ?\u1077 ?\u1084 ?\u1072 ?\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u1057 ?\u1082 ?\u1088 ?\u1080 ?\u1087 ?\u1090 ? \u1091 ?\u1076 ?\u1072 ?\u1083 ?\u1080 ?\u1090 ? \u1074 ?\u1089 ?\u1077 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1099 ?, \u1082 ?\u1086 ?\u1090 ?\u1086 ?\u1088 ?\u1099 ?\u1077 ? \u1091 ?\u1082 ?\u1072 ?\u1079 ?\u1072 ?\u1085 ?\u1099 ? \u1074 ? \u1089 ?\u1087 ?\u1080 ?\u1089 ?\u1082 ?\u1077 ? regions to remove \u1087 ?\u1077 ?\u1088 ?\u1077 ?\u1076 ? \u1089 ?\u1086 ?\u1079 ?\u1076 ?\u1072 ?\u1085 ?\u1080 ?\u1077 ?\u1084 ? \u1085 ?\u1086 ?\u1074 ?\u1099 ?\u1093 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1086 ?\u1074 ? \u1048 ?\u1089 ?\u1087 ?\u1086 ?\u1083 ?\u1100 ?\u1079 ?\u1091 ?\u1081 ?\u1090 ?\u1077 ? \u1101 ?\u1090 ?\u1086 ?\u1090 ? \u1089 ?\u1082 ?\u1088 ?\u1080 ?\u1087 ?\u1090 ? \u1082 ?\u1072 ?\u1082 ? \u1090 ?\u1077 ?\u1084 ?\u1087 ?\u1083 ?\u1077 ?\u1081 ?\u1090 ? \u1076 ?\u1083 ?\u1103 ? \u1089 ?\u1086 ?\u1079 ?\u1076 ?\u1072 ?\u1085 ?\u1080 ?\u1103 ? \u1089 ?\u1074 ?\u1086 ?\u1080 ?\u1093 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1086 ?\u1074 ?, \u1080 ?\u1079 ?\u1084 ?\u1077 ?\u1085 ?\u1080 ?\u1090 ?\u1077 ? item name \u1080 ? regions to remove\par}
 }
 ]]></description>
       </metadata>
       <version name="1.0" author="Misha Oshkanov" time="2024-09-05T07:26:38Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/ebf9698f78b7ba48c93d2eb01f8f60dbb7e00e54/ReaScripts/Rendering/misha%20-%20Asset%20Renderer%20-%20Create%20Regions%20-%20Full.lua</source>
       </version>
+      <version name="1.1" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Rendering/misha%20-%20Asset%20Renderer%20-%20Create%20Regions%20-%20Full.lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - Asset Renderer - Create Regions - Loop.lua" type="script" desc="Asset Renderer - Create regions 'Loop'">
+    <reapack name="misha - Asset Renderer - Create Regions - Loop.lua" type="script" desc="Asset Renderer - Create Regions - Loop">
       <metadata>
-        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 Courier;}}
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Asset Renderer - Create regions 'Loop'\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab Define a region track name and item name (RENDER by default). Region track is a track in the project that contains empty items with text/\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab Use these empty items with text to specify where regions with item names will be created.\sa180\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Script wii delete all regions in the project with names listed in regions to remove table before creating new regions Use this script as template for your own preferences\par}
-{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab \u1054?\u1087?\u1088?\u1077?\u1076?\u1077?\u1083?\u1080?\u1090?\u1077? \u1085?\u1072?\u1079?\u1074?\u1072?\u1085?\u1080?\u1077? \u1090?\u1088?\u1077?\u1082?\u1072? \u1074? \u1087?\u1088?\u1086?\u1077?\u1082?\u1090?\u1077? (\u1087?\u1086? \u1091?\u1084?\u1086?\u1083?\u1095?\u1072?\u1085?\u1080?\u1102? RENDER), \u1082?\u1086?\u1090?\u1086?\u1088?\u1099?\u1081? \u1073?\u1091?\u1076?\u1077?\u1090? \u1080?\u1089?\u1087?\u1086?\u1083?\u1100?\u1079?\u1086?\u1074?\u1072?\u1090?\u1100?\u1089?\u1103? \u1076?\u1083?\u1103? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1086?\u1074?. \u1053?\u1072? \u1101?\u1090?\u1086?\u1084? \u1090?\u1088?\u1077?\u1082?\u1077? \u1076?\u1086?\u1083?\u1078?\u1085?\u1099? \u1073?\u1099?\u1090?\u1100? \u1087?\u1091?\u1089?\u1090?\u1099?\u1077? \u1072?\u1081?\u1090?\u1077?\u1084?\u1099? \u1089? \u1090?\u1077?\u1082?\u1089?\u1090?\u1086?\u1084?\par}
-{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab \u1058?\u1077?\u1082?\u1089?\u1090? \u1074? \u1087?\u1091?\u1089?\u1090?\u1099?\u1093? \u1072?\u1081?\u1090?\u1077?\u1084?\u1072?\u1093? \u1073?\u1091?\u1076?\u1077?\u1090? \u1086?\u1087?\u1088?\u1077?\u1076?\u1077?\u1083?\u1103?\u1090?\u1100? \u1085?\u1072?\u1079?\u1074?\u1072?\u1085?\u1080?\u1077? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1072?, \u1075?\u1088?\u1072?\u1085?\u1080?\u1094?\u1099? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1072? \u1073?\u1091?\u1076?\u1091?\u1090? \u1089?\u1086?\u1086?\u1090?\u1074?\u1077?\u1090?\u1089?\u1090?\u1074?\u1086?\u1074?\u1072?\u1090?\u1100? \u1075?\u1088?\u1072?\u1085?\u1080?\u1094?\u1072?\u1084? \u1072?\u1081?\u1090?\u1077?\u1084?\u1072?\sa180\par}
-{\pard \ql \f0 \sa180 \li0 \fi0 \u1057?\u1082?\u1088?\u1080?\u1087?\u1090? \u1091?\u1076?\u1072?\u1083?\u1080?\u1090? \u1074?\u1089?\u1077? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1099?, \u1082?\u1086?\u1090?\u1086?\u1088?\u1099?\u1077? \u1091?\u1082?\u1072?\u1079?\u1072?\u1085?\u1099? \u1074? \u1089?\u1087?\u1080?\u1089?\u1082?\u1077? regions to remove \u1087?\u1077?\u1088?\u1077?\u1076? \u1089?\u1086?\u1079?\u1076?\u1072?\u1085?\u1080?\u1077?\u1084? \u1085?\u1086?\u1074?\u1099?\u1093? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1086?\u1074? \u1048?\u1089?\u1087?\u1086?\u1083?\u1100?\u1079?\u1091?\u1081?\u1090?\u1077? \u1101?\u1090?\u1086?\u1090? \u1089?\u1082?\u1088?\u1080?\u1087?\u1090? \u1082?\u1072?\u1082? \u1090?\u1077?\u1084?\u1087?\u1083?\u1077?\u1081?\u1090? \u1076?\u1083?\u1103? \u1089?\u1086?\u1079?\u1076?\u1072?\u1085?\u1080?\u1103? \u1089?\u1074?\u1086?\u1080?\u1093? \u1088?\u1077?\u1075?\u1080?\u1086?\u1085?\u1086?\u1074?, \u1080?\u1079?\u1084?\u1077?\u1085?\u1080?\u1090?\u1077? item name \u1080? regions to remove\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab \u1054 ?\u1087 ?\u1088 ?\u1077 ?\u1076 ?\u1077 ?\u1083 ?\u1080 ?\u1090 ?\u1077 ? \u1085 ?\u1072 ?\u1079 ?\u1074 ?\u1072 ?\u1085 ?\u1080 ?\u1077 ? \u1090 ?\u1088 ?\u1077 ?\u1082 ?\u1072 ? \u1074 ? \u1087 ?\u1088 ?\u1086 ?\u1077 ?\u1082 ?\u1090 ?\u1077 ? (\u1087 ?\u1086 ? \u1091 ?\u1084 ?\u1086 ?\u1083 ?\u1095 ?\u1072 ?\u1085 ?\u1080 ?\u1102 ? RENDER), \u1082 ?\u1086 ?\u1090 ?\u1086 ?\u1088 ?\u1099 ?\u1081 ? \u1073 ?\u1091 ?\u1076 ?\u1077 ?\u1090 ? \u1080 ?\u1089 ?\u1087 ?\u1086 ?\u1083 ?\u1100 ?\u1079 ?\u1086 ?\u1074 ?\u1072 ?\u1090 ?\u1100 ?\u1089 ?\u1103 ? \u1076 ?\u1083 ?\u1103 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1086 ?\u1074 ?. \u1053 ?\u1072 ? \u1101 ?\u1090 ?\u1086 ?\u1084 ? \u1090 ?\u1088 ?\u1077 ?\u1082 ?\u1077 ? \u1076 ?\u1086 ?\u1083 ?\u1078 ?\u1085 ?\u1099 ? \u1073 ?\u1099 ?\u1090 ?\u1100 ? \u1087 ?\u1091 ?\u1089 ?\u1090 ?\u1099 ?\u1077 ? \u1072 ?\u1081 ?\u1090 ?\u1077 ?\u1084 ?\u1099 ? \u1089 ? \u1090 ?\u1077 ?\u1082 ?\u1089 ?\u1090 ?\u1086 ?\u1084 ?\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab \u1058 ?\u1077 ?\u1082 ?\u1089 ?\u1090 ? \u1074 ? \u1087 ?\u1091 ?\u1089 ?\u1090 ?\u1099 ?\u1093 ? \u1072 ?\u1081 ?\u1090 ?\u1077 ?\u1084 ?\u1072 ?\u1093 ? \u1073 ?\u1091 ?\u1076 ?\u1077 ?\u1090 ? \u1086 ?\u1087 ?\u1088 ?\u1077 ?\u1076 ?\u1077 ?\u1083 ?\u1103 ?\u1090 ?\u1100 ? \u1085 ?\u1072 ?\u1079 ?\u1074 ?\u1072 ?\u1085 ?\u1080 ?\u1077 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1072 ?, \u1075 ?\u1088 ?\u1072 ?\u1085 ?\u1080 ?\u1094 ?\u1099 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1072 ? \u1073 ?\u1091 ?\u1076 ?\u1091 ?\u1090 ? \u1089 ?\u1086 ?\u1086 ?\u1090 ?\u1074 ?\u1077 ?\u1090 ?\u1089 ?\u1090 ?\u1074 ?\u1086 ?\u1074 ?\u1072 ?\u1090 ?\u1100 ? \u1075 ?\u1088 ?\u1072 ?\u1085 ?\u1080 ?\u1094 ?\u1072 ?\u1084 ? \u1072 ?\u1081 ?\u1090 ?\u1077 ?\u1084 ?\u1072 ?\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \u1057 ?\u1082 ?\u1088 ?\u1080 ?\u1087 ?\u1090 ? \u1091 ?\u1076 ?\u1072 ?\u1083 ?\u1080 ?\u1090 ? \u1074 ?\u1089 ?\u1077 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1099 ?, \u1082 ?\u1086 ?\u1090 ?\u1086 ?\u1088 ?\u1099 ?\u1077 ? \u1091 ?\u1082 ?\u1072 ?\u1079 ?\u1072 ?\u1085 ?\u1099 ? \u1074 ? \u1089 ?\u1087 ?\u1080 ?\u1089 ?\u1082 ?\u1077 ? regions to remove \u1087 ?\u1077 ?\u1088 ?\u1077 ?\u1076 ? \u1089 ?\u1086 ?\u1079 ?\u1076 ?\u1072 ?\u1085 ?\u1080 ?\u1077 ?\u1084 ? \u1085 ?\u1086 ?\u1074 ?\u1099 ?\u1093 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1086 ?\u1074 ? \u1048 ?\u1089 ?\u1087 ?\u1086 ?\u1083 ?\u1100 ?\u1079 ?\u1091 ?\u1081 ?\u1090 ?\u1077 ? \u1101 ?\u1090 ?\u1086 ?\u1090 ? \u1089 ?\u1082 ?\u1088 ?\u1080 ?\u1087 ?\u1090 ? \u1082 ?\u1072 ?\u1082 ? \u1090 ?\u1077 ?\u1084 ?\u1087 ?\u1083 ?\u1077 ?\u1081 ?\u1090 ? \u1076 ?\u1083 ?\u1103 ? \u1089 ?\u1086 ?\u1079 ?\u1076 ?\u1072 ?\u1085 ?\u1080 ?\u1103 ? \u1089 ?\u1074 ?\u1086 ?\u1080 ?\u1093 ? \u1088 ?\u1077 ?\u1075 ?\u1080 ?\u1086 ?\u1085 ?\u1086 ?\u1074 ?, \u1080 ?\u1079 ?\u1084 ?\u1077 ?\u1085 ?\u1080 ?\u1090 ?\u1077 ? item name \u1080 ? regions to remove\par}
 }
 ]]></description>
       </metadata>
       <version name="1.0" author="Misha Oshkanov" time="2024-09-05T07:26:38Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/ebf9698f78b7ba48c93d2eb01f8f60dbb7e00e54/ReaScripts/Rendering/misha%20-%20Asset%20Renderer%20-%20Create%20Regions%20-%20Loop.lua</source>
+      </version>
+      <version name="1.1" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Rendering/misha%20-%20Asset%20Renderer%20-%20Create%20Regions%20-%20Loop.lua</source>
       </version>
     </reapack>
     <reapack name="misha - Asset Renderer - Remove Specific Regions.lua" type="script" desc="Asset Renderer - Remove specific regions">
@@ -571,12 +623,13 @@
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/debe3f70a3ad1f92890229b8c1f0b7dd8e28da5a/ReaScripts/Rendering/misha%20-%20put%20render%20rpp%20in%20folder.lua</source>
       </version>
     </reapack>
-    <reapack name="misha - smart render area.lua" type="script" desc="Smart Render (Razor to Time Selection if exists)">
+    <reapack name="misha - smart render area.lua" type="script" desc="Smart render area">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Smart Render (Razor to Time Selection if exists)\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Add razor edit area and start script to render () Render actin - Track: Render selected area of tracks to stereo post-fader stem tracks (and mute originals) - 41716\par}
 }
 ]]></description>
@@ -584,13 +637,17 @@
       <version name="1.0" author="Misha Oshkanov" time="2026-03-02T10:34:43Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/b6df32122125624932b5f0d9d7f3539ca11eaadd/ReaScripts/Rendering/misha%20-%20smart%20render%20area.lua</source>
       </version>
+      <version name="1.1" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Rendering/misha%20-%20smart%20render%20area.lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - smart render first fx to lane.lua" type="script" desc="Render first FX to lane">
+    <reapack name="misha - smart render first fx to lane.lua" type="script" desc="Smart render first FX to lane">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Render first FX to lane\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Renders selected items (or razor edit areas) through FX to a new lane on the same track. Plugins listed in targetFXNames are rendered in chain order and bypassed after the render, so you can print several effects at once and keep them out of the way afterwards. If none of the whitelisted plugins are found on a track, only FX #0 is rendered (legacy behavior). All other FX, active envelopes and track volume/pan/width are bypassed during rendering, then restored. The render is placed on a fresh fixed lane and respects comping (activates the new lane as comp lane). Rendered takes keep their original name and get a prefix with the plugin initial(s) and render pass, e.g. "M1 - 20_LeadVox2.wav". On later render passes (pass 2+) with more than one lane already and comping off, a Yes/No prompt asks whether to turn comping on.\par}
 }
 ]]></description>
@@ -629,21 +686,37 @@
 + proper new-lane placement (same lane mechanism as Smart render to lane)]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4d09fc5c77e42de63e1e621be3a258a3c30a58c1/ReaScripts/Rendering/misha%20-%20smart%20render%20first%20fx%20to%20lane.lua</source>
       </version>
+      <version name="1.3.3" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <changelog><![CDATA[+ re-rendering a rendered take no longer stacks prefixes ("M2 - M1 - name" -> "M2 - name")
++ razor edit areas are rendered too; on razor tracks all items are deselected first (razor takes precedence)
++ comping prompt only appears when the track already has more than one lane
++ on later passes, asks whether to turn comping on when it is off (Yes/No)
++ FX names are cleaned like in Master FX Inverter Panel ("VST3: Melodyne (Celemony)" -> "Melodyne")
++ take names now keep the original name and get a prefix: plugin initial(s) + render pass ("M1 - ...")
++ whitelisted plugins (targetFXNames): render multiple FX and bypass them afterwards
++ comping support
++ proper new-lane placement (same lane mechanism as Smart render to lane)]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Rendering/misha%20-%20smart%20render%20first%20fx%20to%20lane.lua</source>
+      </version>
     </reapack>
   </category>
   <category name="ReaScripts/Track and items">
-    <reapack name="misha - add render fades from markers.lua" type="script" desc="Set render fades using marker positions">
+    <reapack name="misha - add render fades from markers.lua" type="script" desc="Add render fades from markers">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Set render fades using marker positions\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Automatically configures render fade-in and fade-out durations based on marker positions. Based on distance between markers (for example betwee marker named "FI" and "=START" for fade in) "=START" for render start, and "=END" for render end. Also enables fade options in render post-processing based on which fade markers are present.\par}
 }
 ]]></description>
       </metadata>
       <version name="1.0" author="Misha Oshkanov" time="2026-06-16T20:19:04Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/32ed5655c4bee12d6c0493b6bbaac721bbd6c1fe/ReaScripts/Track%20and%20items/misha%20-%20add%20render%20fades%20from%20markers.lua</source>
+      </version>
+      <version name="1.1" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Track%20and%20items/misha%20-%20add%20render%20fades%20from%20markers.lua</source>
       </version>
     </reapack>
     <reapack name="misha - auto gain fx chain for selected track using GainMatch.lua" type="script" desc="Auto gain fx chain for selected track using GainMatch">
@@ -705,12 +778,13 @@
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/32ed5655c4bee12d6c0493b6bbaac721bbd6c1fe/ReaScripts/Track%20and%20items/misha%20-%20group%20selected%20tracks%20and%20activate%20inverted%20pan.lua</source>
       </version>
     </reapack>
-    <reapack name="misha - insert fx - Comp.lua" type="script" desc="insert or open UI of FX plugin on selected tracks">
+    <reapack name="misha - insert fx - Comp.lua" type="script" desc="Insert FX - Comp">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 insert or open UI of FX plugin on selected tracks\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 use to add and open desired fx on tracks\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab If there is no fx on track, script will add new instance of fx\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab If there is instance of fx on track, script will open the UI of last fx in chain\par}
@@ -725,13 +799,18 @@
         <changelog><![CDATA[# do not open if fx is bypassed or wet is 0%]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/2fc7414a8f2b84a762ac25fa8f58ced4eb5b70b5/ReaScripts/Track%20and%20items/misha%20-%20insert%20fx%20-%20Comp.lua</source>
       </version>
+      <version name="1.2" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <changelog><![CDATA[# do not open if fx is bypassed or wet is 0%]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Track%20and%20items/misha%20-%20insert%20fx%20-%20Comp.lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - insert fx - EQ.lua" type="script" desc="insert or open UI of FX plugin on selected tracks">
+    <reapack name="misha - insert fx - EQ.lua" type="script" desc="Insert FX - EQ">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 insert or open UI of FX plugin on selected tracks\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 use to add and open desired fx on tracks\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab If there is no fx on track, script will add new instance of fx\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab If there is instance of fx on track, script will open the UI of last fx in chain\par}
@@ -745,6 +824,10 @@
       <version name="1.1" author="Misha Oshkanov" time="2026-02-05T17:46:50Z">
         <changelog><![CDATA[# do not open if fx is bypassed or wet is 0%]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/2fc7414a8f2b84a762ac25fa8f58ced4eb5b70b5/ReaScripts/Track%20and%20items/misha%20-%20insert%20fx%20-%20EQ.lua</source>
+      </version>
+      <version name="1.2" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <changelog><![CDATA[# do not open if fx is bypassed or wet is 0%]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Track%20and%20items/misha%20-%20insert%20fx%20-%20EQ.lua</source>
       </version>
     </reapack>
     <reapack name="misha - mousewheel based colorizer (dsg mod).lua" type="script" desc="Mousewheel based colorizer (DSG mod)">
@@ -761,13 +844,13 @@
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/6cc0aaaec54bfab03b3c85533e09219df684f385/ReaScripts/Track%20and%20items/misha%20-%20mousewheel%20based%20colorizer%20(dsg%20mod).lua</source>
       </version>
     </reapack>
-    <reapack name="misha - nudge volume down (tracks, razor, and envelopes).lua" type="script" desc="Smart nudge volume up. Works on tracks and automation items via selecting, items and envelopes via razor or selecting">
+    <reapack name="misha - nudge volume down (tracks, razor, and envelopes).lua" type="script" desc="Nudge volume down (tracks, razor, and envelopes)">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
-{\pard \ql \f0 \sa180 \li0 \fi0 Smart nudge volume down. Via selection:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Smart nudge volume down. Works on tracks and automation items via selecting, items and envelopes via razor or selecting Via selection:\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab track volume (track volume changes are in priority)\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab envelope items\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab envelope points Via razor edit:\par}
@@ -779,14 +862,17 @@
       <version name="1.3.1" author="Misha Oshkanov" time="2025-08-08T08:11:09Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/dc901333de2c146554d2963963589b73847fc17c/ReaScripts/Track%20and%20items/misha%20-%20nudge%20volume%20down%20(tracks,%20razor,%20and%20envelopes).lua</source>
       </version>
+      <version name="1.3.2" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Track%20and%20items/misha%20-%20nudge%20volume%20down%20(tracks,%20razor,%20and%20envelopes).lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - nudge volume up (tracks, razor, and envelopes).lua" type="script" desc="Smart nudge volume up. Works on tracks and automation items via selecting, items and envelopes via razor or selecting">
+    <reapack name="misha - nudge volume up (tracks, razor, and envelopes).lua" type="script" desc="Nudge volume up (tracks, razor, and envelopes)">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
-{\pard \ql \f0 \sa180 \li0 \fi0 Smart nudge volume down. Via selection:\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Smart nudge volume up. Works on tracks and automation items via selecting, items and envelopes via razor or selecting Via selection:\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab track volume (track volume changes are in priority)\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab envelope items\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab envelope points Via razor edit:\par}
@@ -798,13 +884,17 @@
       <version name="1.3.1" author="Misha Oshkanov" time="2025-08-08T08:11:09Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/dc901333de2c146554d2963963589b73847fc17c/ReaScripts/Track%20and%20items/misha%20-%20nudge%20volume%20up%20(tracks,%20razor,%20and%20envelopes).lua</source>
       </version>
+      <version name="1.3.2" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Track%20and%20items/misha%20-%20nudge%20volume%20up%20(tracks,%20razor,%20and%20envelopes).lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - smart split items at mouse (contextual selection).lua" type="script" desc="Split item at mouse cursor - select left (top) or right (bottom) part">
+    <reapack name="misha - smart split items at mouse (contextual selection).lua" type="script" desc="Smart split items at mouse (contextual selection)">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Split item at mouse cursor - select left (top) or right (bottom) part\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Splits item under mouse cursor and selects:\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Left part if mouse is in top half of item\par}
 {\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Right part if mouse is in bottom half of item\par}
@@ -814,6 +904,9 @@
       </metadata>
       <version name="1.0" author="Based on AZ Fade Tool &amp; amagalma split logic" time="2026-06-16T20:19:04Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/32ed5655c4bee12d6c0493b6bbaac721bbd6c1fe/ReaScripts/Track%20and%20items/misha%20-%20smart%20split%20items%20at%20mouse%20(contextual%20selection).lua</source>
+      </version>
+      <version name="1.1" author="Based on AZ Fade Tool &amp; amagalma split logic" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Track%20and%20items/misha%20-%20smart%20split%20items%20at%20mouse%20(contextual%20selection).lua</source>
       </version>
     </reapack>
     <reapack name="misha - smart track delete.lua" type="script" desc="Smart track delete.">
@@ -830,12 +923,13 @@
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/b6df32122125624932b5f0d9d7f3539ca11eaadd/ReaScripts/Track%20and%20items/misha%20-%20smart%20track%20delete.lua</source>
       </version>
     </reapack>
-    <reapack name="misha - smart trim or enlarge via mouse or razor.lua" type="script" desc="Smart trim or enlarge item via mouse or razor">
+    <reapack name="misha - smart trim or enlarge via mouse or razor.lua" type="script" desc="Smart trim or enlarge via mouse or razor">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Smart trim or enlarge item via mouse or razor\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Use this script to trim item under mouse cursor. Depending on mouse position: if mouse cursor in the top half of the item, script will trim or enlarge start of the item if mouse cursor in the bottom half of the item, script will trim or enlarge end of the item Thanks AZ for the mouse item context detection logic!\par}
 }
 ]]></description>
@@ -846,13 +940,17 @@
       <version name="1.1" author="Misha Oshkanov, AZ" time="2026-10-10T07:26:51Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/d9fa1db3f0463f101740dbcade9e6e4b082a70d8/ReaScripts/Track%20and%20items/misha%20-%20smart%20trim%20or%20enlarge%20via%20mouse%20or%20razor.lua</source>
       </version>
+      <version name="1.2" author="Misha Oshkanov, AZ" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Track%20and%20items/misha%20-%20smart%20trim%20or%20enlarge%20via%20mouse%20or%20razor.lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - snap item edges to nearest markers (without moving content).lua" type="script" desc="Snap item edges to neares markers (without moving content)">
+    <reapack name="misha - snap item edges to nearest markers (without moving content).lua" type="script" desc="Snap item edges to nearest markers (without moving content)">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Snap item edges to nearest markers (without moving content)\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Move item edges to nearest markers if item start is bigger than new item start, then move item start to left marker v1.2: fixed nil comparison when no prev/next marker; looped items (B_LOOPSRC==1) are extended to the next marker without clamping to take source length\par}
 }
 ]]></description>
@@ -866,21 +964,28 @@
       <version name="1.2" author="Misha Oshkanov" time="2026-09-10T13:30:05Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/439772f8480643b25492b5da55ac289be2da4482/ReaScripts/Track%20and%20items/misha%20-%20snap%20item%20edges%20to%20nearest%20markers%20(without%20moving%20content).lua</source>
       </version>
+      <version name="1.3" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/Track%20and%20items/misha%20-%20snap%20item%20edges%20to%20nearest%20markers%20(without%20moving%20content).lua</source>
+      </version>
     </reapack>
   </category>
   <category name="ReaScripts/UI Utilities">
-    <reapack name="misha - check snap and change ruler colors.lua" type="script" desc="Color ruler if snap is on">
+    <reapack name="misha - check snap and change ruler colors.lua" type="script" desc="Check snap and change ruler colors">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Color ruler if snap is on\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Apply colors to ruler if snap is active\par}
 }
 ]]></description>
       </metadata>
       <version name="1.3" author="Misha Oshkanov" time="2026-06-16T20:19:04Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/32ed5655c4bee12d6c0493b6bbaac721bbd6c1fe/ReaScripts/UI%20Utilities/misha%20-%20check%20snap%20and%20change%20ruler%20colors.lua</source>
+      </version>
+      <version name="1.4" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/UI%20Utilities/misha%20-%20check%20snap%20and%20change%20ruler%20colors.lua</source>
       </version>
     </reapack>
     <reapack name="misha - fx wheel navigator.lua" type="script" desc="FX Wheel Navigator">
@@ -922,12 +1027,13 @@ font button fix]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/b1c9fbd807cb760d6a51d9834d0b53b786d0d7ec/ReaScripts/UI%20Utilities/misha%20-%20fx%20wheel%20navigator.lua</source>
       </version>
     </reapack>
-    <reapack name="misha - Item counter panel for selected tracks.lua" type="script" desc="Item counter panel for selected track">
+    <reapack name="misha - Item counter panel for selected tracks.lua" type="script" desc="Item counter panel for selected tracks">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Item counter panel for selected track\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Small Ui panel with digits. Shows amount of items on first selected track(first number) and number of items on other selected track and their child tracks(second number) Blue dot os send indicator. Brown dot is receive indicator.\par}
 }
 ]]></description>
@@ -944,6 +1050,9 @@ font button fix]]></changelog>
       <version name="1.7" author="Misha Oshkanov" time="2025-08-08T10:03:12Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/03d22f6729b08f62d9022365431bfd772caa5c6f/ReaScripts/UI%20Utilities/misha%20-%20Item%20counter%20panel%20for%20selected%20tracks.lua</source>
       </version>
+      <version name="1.8" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/UI%20Utilities/misha%20-%20Item%20counter%20panel%20for%20selected%20tracks.lua</source>
+      </version>
     </reapack>
     <reapack name="misha - Master FX Inverter - OFF.lua" type="script" desc="Master FX Inverter - OFF">
       <metadata>
@@ -959,9 +1068,9 @@ font button fix]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/ebf9698f78b7ba48c93d2eb01f8f60dbb7e00e54/ReaScripts/UI%20Utilities/misha%20-%20Master%20FX%20Inverter%20-%20OFF.lua</source>
       </version>
     </reapack>
-    <reapack name="misha - Master FX Inverter - ON.lua" type="script" desc="Master FX Inverter - OFF">
+    <reapack name="misha - Master FX Inverter - ON.lua" type="script" desc="Master FX Inverter - ON">
       <metadata>
-        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 Courier;}}
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
@@ -971,6 +1080,9 @@ font button fix]]></changelog>
       </metadata>
       <version name="1.4" author="Misha Oshkanov" time="2024-09-05T07:26:38Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/ebf9698f78b7ba48c93d2eb01f8f60dbb7e00e54/ReaScripts/UI%20Utilities/misha%20-%20Master%20FX%20Inverter%20-%20ON.lua</source>
+      </version>
+      <version name="1.5" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/UI%20Utilities/misha%20-%20Master%20FX%20Inverter%20-%20ON.lua</source>
       </version>
     </reapack>
     <reapack name="misha - Master FX Inverter Panel.lua" type="script" desc="Master FX Inverter Panel">
@@ -993,12 +1105,13 @@ font button fix]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/59bae5bb25ea89ecedaf0f99f1f08eb92258a28a/ReaScripts/UI%20Utilities/misha%20-%20Master%20FX%20Inverter%20Panel.lua</source>
       </version>
     </reapack>
-    <reapack name="misha - Monitor Volume Controller - solo last ref.lua" type="script" desc="Monitor Volume Controller Shortcut - toggle last ref solo">
+    <reapack name="misha - Monitor Volume Controller - solo last ref.lua" type="script" desc="Monitor Volume Controller - solo last ref">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Monitor Volume Controller Shortcut - toggle last ref solo\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Action to solo of last ref track\par}
 }
 ]]></description>
@@ -1009,13 +1122,17 @@ font button fix]]></changelog>
       <version name="0.2" author="Misha Oshkanov" time="2026-09-20T19:42:38Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/44703ce04e2f849bc954341d452a885d30e03ee5/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20-%20solo%20last%20ref.lua</source>
       </version>
+      <version name="0.3" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20-%20solo%20last%20ref.lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - Monitor Volume Controller - solo next ref.lua" type="script" desc="Monitor Volume Controller Shortcut - next ref solo">
+    <reapack name="misha - Monitor Volume Controller - solo next ref.lua" type="script" desc="Monitor Volume Controller - solo next ref">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Monitor Volume Controller Shortcut - next ref solo\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Action to solo of nex ref track\par}
 }
 ]]></description>
@@ -1023,13 +1140,17 @@ font button fix]]></changelog>
       <version name="0.1" author="Misha Oshkanov" time="2026-04-09T13:27:35Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/5aa550e5ed608d3f21faba41fa0e9a861dca1bd5/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20-%20solo%20next%20ref.lua</source>
       </version>
+      <version name="0.2" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20-%20solo%20next%20ref.lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - Monitor Volume Controller - solo previous ref.lua" type="script" desc="Monitor Volume Controller Shortcut - solo previous ref">
+    <reapack name="misha - Monitor Volume Controller - solo previous ref.lua" type="script" desc="Monitor Volume Controller - solo previous ref">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Monitor Volume Controller Shortcut - solo previous ref\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Action to solo of previous ref track\par}
 }
 ]]></description>
@@ -1037,19 +1158,26 @@ font button fix]]></changelog>
       <version name="0.1" author="Misha Oshkanov" time="2026-04-09T13:33:03Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/3eb531841e33ca0a9b5a86f9d9fcac41eba82704/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20-%20solo%20previous%20ref.lua</source>
       </version>
+      <version name="0.2" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20-%20solo%20previous%20ref.lua</source>
+      </version>
     </reapack>
-    <reapack name="misha - Monitor Volume Controller - turn off corrections.lua" type="script" desc="Monitor Volume Controller Shortcut - turn off corrections">
+    <reapack name="misha - Monitor Volume Controller - turn off corrections.lua" type="script" desc="Monitor Volume Controller - turn off corrections">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Monitor Volume Controller Shortcut - turn off corrections\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 bypass all active corrections in Corrections container made by Monitor Controller script\par}
 }
 ]]></description>
       </metadata>
       <version name="0.1" author="Misha Oshkanov" time="2026-04-18T15:00:06Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/24de1d05cb57e73f2281a48f0ebc184d1f7d61fc/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20-%20turn%20off%20corrections.lua</source>
+      </version>
+      <version name="0.2" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20-%20turn%20off%20corrections.lua</source>
       </version>
     </reapack>
     <reapack name="misha - Monitor Volume Controller Shortcut - AB Switch.lua" type="script" desc="Monitor Volume Controller Shortcut - AB Switch">
@@ -1129,19 +1257,23 @@ font button fix]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/b443b8d489786b7d39dfbfe304d76fa355bcf015/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20Shortcut%20-%20Channel%20Listen%20Side.lua</source>
       </version>
     </reapack>
-    <reapack name="misha - Monitor Volume Controller Shortcut - Channel Listen Stereo.lua" type="script" desc="Monitor Volume Controller Shortcut - Channel Listen Mid">
+    <reapack name="misha - Monitor Volume Controller Shortcut - Channel Listen Stereo.lua" type="script" desc="Monitor Volume Controller Shortcut - Channel Listen Stereo">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
-{\pard \ql \f0 \sa180 \li0 \fi0 Toggles Channel Listen to "Mid" (Channel Solo slider of the Monitor Volume Controller plugin). Pressing the shortcut while Mid is already active resets Channel Listen back to Stereo, same behaviour as clicking the active mode in the Monitor Controller panel.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Sets Channel Listen to "Stereo" (Channel Solo slider of the Monitor Volume Controller plugin).\par}
 }
 ]]></description>
       </metadata>
       <version name="0.1" author="Misha Oshkanov" time="2026-11-26T11:10:41Z">
         <changelog><![CDATA[initial version]]></changelog>
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/935bf4ca571399a38aaf58f374afb08936009f5f/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20Shortcut%20-%20Channel%20Listen%20Stereo.lua</source>
+      </version>
+      <version name="0.2" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <changelog><![CDATA[initial version]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/UI%20Utilities/misha%20-%20Monitor%20Volume%20Controller%20Shortcut%20-%20Channel%20Listen%20Stereo.lua</source>
       </version>
     </reapack>
     <reapack name="misha - Monitor Volume Controller Shortcut - Channel Listen Swap.lua" type="script" desc="Monitor Volume Controller Shortcut - Channel Listen Swap">
@@ -1608,12 +1740,13 @@ New check system. Check if track will be moved to its target track in template]]
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/2ccc6c3a36263d7e4b34590b3f31fb8e2cb0e67f/ReaScripts/UI%20Utilities/misha%20-%20Session%20Organizer.lua</source>
       </version>
     </reapack>
-    <reapack name="misha - Show peak LUFS readouts in arrange view.lua" type="script" desc="Show master peak lufs readouts in arrange view">
+    <reapack name="misha - Show peak LUFS readouts in arrange view.lua" type="script" desc="Show master peak LUFS readouts in arrange view">
       <metadata>
         <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
 {\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
 \widowctrl\hyphauto
 
+{\pard \ql \f0 \sa180 \li0 \fi0 Show master peak lufs readouts in arrange view\par}
 {\pard \ql \f0 \sa180 \li0 \fi0 Shows little text readout for master lufs and peak meters Right click toggle to selected track meter readouts. Track mode adds rectangle around the text\par}
 }
 ]]></description>
@@ -1635,6 +1768,9 @@ New check system. Check if track will be moved to its target track in template]]
       </version>
       <version name="1.5" author="Misha Oshkanov" time="2025-09-15T07:14:18Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/0667884b1e37cdb81dbdf1d4fbc75823ff6ad6a1/ReaScripts/UI%20Utilities/misha%20-%20Show%20peak%20LUFS%20readouts%20in%20arrange%20view.lua</source>
+      </version>
+      <version name="1.6" author="Misha Oshkanov" time="2026-12-20T07:15:00Z">
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/4f2c4adfc64017773bbe13c3405028459bae7cf4/ReaScripts/UI%20Utilities/misha%20-%20Show%20peak%20LUFS%20readouts%20in%20arrange%20view.lua</source>
       </version>
     </reapack>
     <reapack name="misha - ShowHide Manager.lua" type="script" desc="ShowHide Manager">
