@@ -20,6 +20,10 @@
  *  "Misha: Track selection follows item selection (extension)"
  */
 
+// On macOS/Linux reaper_plugin.h pulls in WDL/SWELL, whose min/max macros
+// would clash with the C++ standard library headers.
+#define WDL_NO_DEFINE_MINMAX
+
 #define REAPERAPI_IMPLEMENT
 #include "reaper_plugin.h"
 #include "reaper_plugin_functions.h"
