@@ -1,0 +1,28 @@
+@description Track selection follows item selection (extension)
+@version 1.0
+@author Misha Oshkanov
+@about
+  # Track selection follows item selection (extension)
+
+  Native C++ REAPER extension for Windows (x64), macOS (Intel and Apple Silicon) and Linux (x86_64). It makes track selection follow item selection and replaces the `Track selection follows item selection (Lokasenna mod) - fixed.lua` script. No SWS or js_ReaScriptAPI dependency is required.
+
+  ## Behavior
+
+  - When the selected items change, selects the tracks containing those items (unselecting all other tracks), sets the first selected track as last touched and scrolls the mixer to it.
+  - Manual track selection changes (for example clicking below all tracks in the TCP) are kept.
+  - A left mouse-button release inside the arrange area re-syncs track selection to the selected items even when the item selection set itself did not change (for example marquee-dragging already-selected items again after deselecting tracks in the TCP).
+
+  ## Usage
+
+  1. Install this package from ReaPack and restart REAPER.
+  2. In the Actions list search for `Misha: Track selection follows item selection (extension)`.
+  3. Run it (it is a toggle action; bind a shortcut or toolbar button if desired). Stop the Lua version so both don't run together.
+
+  The on/off state is saved persistently and restored automatically the next time REAPER starts.
+@changelog
+  Initial ReaPack release
+@provides
+  [win64] reaper_track_selection_follows_item_selection.dll https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/releases/download/ext-v$version/reaper_track_selection_follows_item_selection.dll
+  [darwin64] reaper_track_selection_follows_item_selection.dylib https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/releases/download/ext-v$version/reaper_track_selection_follows_item_selection.dylib
+  [darwin-arm64] reaper_track_selection_follows_item_selection.dylib https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/releases/download/ext-v$version/reaper_track_selection_follows_item_selection.dylib
+  [linux64] reaper_track_selection_follows_item_selection.so https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/releases/download/ext-v$version/reaper_track_selection_follows_item_selection.so

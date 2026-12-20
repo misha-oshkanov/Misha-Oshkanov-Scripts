@@ -1,0 +1,116 @@
+name: extension
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'extension-src/**'
+      - 'Extensions/*.ext'
+      - '.github/workflows/extension.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  EXT_META: "Extensions/misha - Track selection follows item selection (extension).ext"
+
+jobs:
+  meta:
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.read.outputs.version }}
+      tag: ${{ steps.read.outputs.tag }}
+    steps:
+      - name: Fetch repository
+        uses: actions/checkout@v4
+      - name: Read @version from the .ext file
+        id: read
+        run: |
+          version=$(sed -n 's/^@version[[:space:]]\{1,\}//p' "$EXT_META" | head -n1 | tr -d '\r' | xargs)
+          if [ -z "$version" ]; then
+            echo "::error::No @version tag found in $EXT_META"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "tag=ext-v$version" >> "$GITHUB_OUTPUT"
+
+  build:
+    needs: meta
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: windows-x64
+            file: reaper_track_selection_follows_item_selection.dll
+            cmake_args: -A x64
+          - os: macos-latest
+            artifact: macos-universal
+            file: reaper_track_selection_follows_item_selection.dylib
+            cmake_args: -DCMAKE_OSX_ARCHITECTURES="x86_64;arm64"
+          - os: ubuntu-latest
+            artifact: linux-x86_64
+            file: reaper_track_selection_follows_item_selection.so
+            cmake_args: ""
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Fetch repository
+        uses: actions/checkout@v4
+
+      - name: Install Linux build dependencies
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libx11-dev
+
+      - name: Configure
+        run: cmake -S extension-src -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_args }}
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Collect binary
+        shell: bash
+        run: |
+          mkdir -p dist
+          find build -name "${{ matrix.file }}" -type f -exec cp {} dist/ \;
+          ls -l dist
+          test -f "dist/${{ matrix.file }}"
+
+      - name: Upload binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: dist/${{ matrix.file }}
+          if-no-files-found: error
+
+  release:
+    needs: [meta, build]
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ needs.meta.outputs.tag }}
+      VERSION: ${{ needs.meta.outputs.version }}
+    steps:
+      - name: Download binaries
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Publish GitHub release
+        run: |
+          find artifacts -type f
+          cat > notes.md <<EOF
+          Track selection follows item selection (extension) $VERSION
+
+          Built from `extension-src/` by the `extension` workflow.
+          EOF
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" artifacts/*/* --clobber
+          else
+            gh release create "$TAG" artifacts/*/* \
+              --title "Track selection follows item selection (extension) $VERSION" \
+              --notes-file notes.md
+          fi
