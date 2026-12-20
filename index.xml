@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<index version="1" name="Misha-Oshkanov-Scripts" commit="c283abbec9532ab58f8718a5856d6541bae7ed50">
+<index version="1" name="Misha-Oshkanov-Scripts" commit="dadefd0ba2f9c6f65aac2706ab9ee1659f740ec3">
   <category name="Effects">
     <reapack name="Dimmer Trim..jsfx" type="effect" desc="Dimmer Trim">
       <version name="1.0" author="Cockos" time="2024-09-04T10:06:52Z">
@@ -21,6 +21,36 @@
       </version>
       <version name="1.5" author="Liteon" time="2026-09-20T19:42:38Z">
         <source>https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/44703ce04e2f849bc954341d452a885d30e03ee5/Effects/Monitor%20Controller%20Trim.jsfx</source>
+      </version>
+    </reapack>
+  </category>
+  <category name="Extensions">
+    <reapack name="misha - Track selection follows item selection (extension).ext" type="extension" desc="Track selection follows item selection (extension)">
+      <metadata>
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 Track selection follows item selection (extension)\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Native C++ REAPER extension for Windows (x64), macOS (Intel and Apple Silicon) and Linux (x86_64). It makes track selection follow item selection and replaces the {\f1 Track selection follows item selection (Lokasenna mod) - fixed.lua} script. No SWS or js_ReaScriptAPI dependency is required.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Behavior\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab When the selected items change, selects the tracks containing those items (unselecting all other tracks), sets the first selected track as last touched and scrolls the mixer to it.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab Manual track selection changes (for example clicking below all tracks in the TCP) are kept.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 \bullet \tx360\tab A left mouse-button release inside the arrange area re-syncs track selection to the selected items even when the item selection set itself did not change (for example marquee-dragging already-selected items again after deselecting tracks in the TCP).\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel1 \b \fs32 Usage\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab Install this package from ReaPack and restart REAPER.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab In the Actions list search for {\f1 Misha: Track selection follows item selection (extension)}.\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab Run it (it is a toggle action; bind a shortcut or toolbar button if desired). Stop the Lua version so both don't run together.\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 The on/off state is saved persistently and restored automatically the next time REAPER starts.\par}
+}
+]]></description>
+      </metadata>
+      <version name="1.0" author="Misha Oshkanov" time="2026-12-20T06:05:49Z">
+        <changelog><![CDATA[Initial ReaPack release]]></changelog>
+        <source platform="win64" file="reaper_track_selection_follows_item_selection.dll">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/releases/download/ext-v1.0/reaper_track_selection_follows_item_selection.dll</source>
+        <source platform="darwin64" file="reaper_track_selection_follows_item_selection.dylib">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/releases/download/ext-v1.0/reaper_track_selection_follows_item_selection.dylib</source>
+        <source platform="darwin-arm64" file="reaper_track_selection_follows_item_selection.dylib">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/releases/download/ext-v1.0/reaper_track_selection_follows_item_selection.dylib</source>
+        <source platform="linux64" file="reaper_track_selection_follows_item_selection.so">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/releases/download/ext-v1.0/reaper_track_selection_follows_item_selection.so</source>
       </version>
     </reapack>
   </category>
@@ -243,6 +273,29 @@
       </metadata>
       <version name="1.0" author="misha" time="2026-01-30T08:21:59Z">
         <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/53c878c6d377d864a18e6675470f04728a4a199c/ReaScripts/Arrange/misha%20-%20cycle%20folder%20state%20or%20lane%20state.lua</source>
+      </version>
+    </reapack>
+    <reapack name="misha - insert or move START and END markers.lua" type="script" desc="Insert or move =START and =END markers at edit cursor">
+      <metadata>
+        <description><![CDATA[{\rtf1\ansi\deff0{\fonttbl{\f0 \fswiss Helvetica;}{\f1 \fmodern Courier;}}
+{\colortbl;\red255\green0\blue0;\red0\green0\blue255;}
+\widowctrl\hyphauto
+
+{\pard \ql \f0 \sa180 \li0 \fi0 \outlinelevel0 \b \fs36 Insert or move =START and =END markers\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 One action to define the render range of a project with the special {\f1 =START} and {\f1 =END} markers that the other render range scripts rely on. Every run places the markers around the edit cursor:\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 1.\tx360\tab No {\f1 =START} and no {\f1 =END} -> insert {\f1 =START} at edit cursor\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 2.\tx360\tab Only {\f1 =START}, cursor before {\f1 =START} -> move {\f1 =START} to cursor\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 3.\tx360\tab Only {\f1 =START}, cursor after {\f1 =START} -> insert {\f1 =END} at cursor\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 4.\tx360\tab {\f1 =START} and {\f1 =END}, cursor after range -> move {\f1 =END} to cursor\par}
+{\pard \ql \f0 \sa0 \li360 \fi-360 5.\tx360\tab {\f1 =START} and {\f1 =END}, cursor before range -> move {\f1 =START} to cursor\sa180\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Cursor inside the range: the nearest boundary marker is moved. Only {\f1 =END} (no {\f1 =START}): insert {\f1 =START} at cursor.\par}
+{\pard \ql \f0 \sa180 \li0 \fi0 Markers are named exactly {\f1 =START} and {\f1 =END} and colored light grey (RGB 230 230 230). Duplicate {\f1 =START} / {\f1 =END} markers are removed on every run.\par}
+}
+]]></description>
+      </metadata>
+      <version name="1.0" author="Misha Oshkanov" time="2026-12-20T06:08:18Z">
+        <changelog><![CDATA[initial version]]></changelog>
+        <source main="main">https://github.com/misha-oshkanov/Misha-Oshkanov-Scripts/raw/dadefd0ba2f9c6f65aac2706ab9ee1659f740ec3/ReaScripts/Arrange/misha%20-%20insert%20or%20move%20START%20and%20END%20markers.lua</source>
       </version>
     </reapack>
     <reapack name="misha - press and hold to remove selected items and razor.lua" type="script" desc="press key to remove selected items and razor">
